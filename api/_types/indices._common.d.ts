@@ -652,12 +652,19 @@ export type TemplateMapping = {
 }
 
 export type Translog = {
+  batch_append?: TranslogBatchAppend;
   durability?: TranslogDurability;
   flush_threshold_size?: Common.HumanReadableByteCount;
   generation_threshold_size?: Common.HumanReadableByteCount;
   read_forward?: string;
   retention?: TranslogRetention;
   sync_interval?: Common.Duration;
+}
+
+export type TranslogBatchAppend = {
+  enabled?: Common.StringifiedBoolean;
+  max_operations?: Common.StringifiedInteger;
+  max_size?: Common.HumanReadableByteCount;
 }
 
 export type TranslogDurability = 'ASYNC' | 'REQUEST' | 'async' | 'request'

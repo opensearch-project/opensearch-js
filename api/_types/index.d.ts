@@ -33,6 +33,7 @@ import * as Core_Pit from './_core.pit'
 import * as Core_RankEval from './_core.rank_eval'
 import * as Core_ReindexRethrottle from './_core.reindex_rethrottle'
 import * as Core_Reindex from './_core.reindex'
+import * as Core_ScriptsPainlessContext from './_core.scripts_painless_context'
 import * as Core_ScriptsPainlessExecute from './_core.scripts_painless_execute'
 import * as Core_SearchShards from './_core.search_shards'
 import * as Core_Search from './_core.search'
@@ -40,6 +41,7 @@ import * as Core_Termvectors from './_core.termvectors'
 import * as Core_UpdateByQueryRethrottle from './_core.update_by_query_rethrottle'
 import * as Core_Update from './_core.update'
 import * as AsynchronousSearch_Common from './asynchronous_search._common'
+import * as BlockCache_Prune from './block_cache.prune'
 import * as Cat_Common from './cat._common'
 import * as Cat_Aliases from './cat.aliases'
 import * as Cat_Allocation from './cat.allocation'
@@ -73,6 +75,7 @@ import * as Cluster_State from './cluster.state'
 import * as Cluster_Stats from './cluster.stats'
 import * as Cluster_WeightedRouting from './cluster.weighted_routing'
 import * as DanglingIndices_ListDanglingIndices from './dangling_indices.list_dangling_indices'
+import * as FileCache_Prune from './file_cache.prune'
 import * as FlowFramework_Common from './flow_framework.common'
 import * as FlowFramework_Errors from './flow_framework.errors'
 import * as Geospatial_Common from './geospatial._common'
@@ -89,10 +92,12 @@ import * as Indices_PutIndexTemplate from './indices.put_index_template'
 import * as Indices_Recovery from './indices.recovery'
 import * as Indices_ResolveIndex from './indices.resolve_index'
 import * as Indices_Rollover from './indices.rollover'
+import * as Indices_Scale from './indices.scale'
 import * as Indices_Segments from './indices.segments'
 import * as Indices_ShardStores from './indices.shard_stores'
 import * as Indices_SimulateTemplate from './indices.simulate_template'
 import * as Indices_Stats from './indices.stats'
+import * as Indices_SyncedFlush from './indices.synced_flush'
 import * as Indices_UpdateAliases from './indices.update_aliases'
 import * as Indices_ValidateQuery from './indices.validate_query'
 import * as Ingest_Common from './ingest._common'
@@ -117,6 +122,7 @@ import * as Query_Common from './query._common'
 import * as RemoteStore_Common from './remote_store._common'
 import * as Replication_Common from './replication._common'
 import * as Rollups_Common from './rollups._common'
+import * as Rules_Common from './rules._common'
 import * as SearchPipeline_Common from './search_pipeline._common'
 import * as SearchRelevance_Common from './search_relevance._common'
 import * as SecurityAnalytics_Alerts from './security_analytics.alerts'
@@ -131,6 +137,7 @@ import * as Sql_Common from './sql._common'
 import * as Tasks_Common from './tasks._common'
 import * as Transforms_Common from './transforms._common'
 import * as Ubi_Common from './ubi._common'
+import * as Views_Common from './views._common'
 import * as Wlm_Common from './wlm._common'
 import * as Global from './_global'
 
@@ -154,6 +161,7 @@ export {
   Core_RankEval,
   Core_ReindexRethrottle,
   Core_Reindex,
+  Core_ScriptsPainlessContext,
   Core_ScriptsPainlessExecute,
   Core_SearchShards,
   Core_Search,
@@ -161,6 +169,7 @@ export {
   Core_UpdateByQueryRethrottle,
   Core_Update,
   AsynchronousSearch_Common,
+  BlockCache_Prune,
   Cat_Common,
   Cat_Aliases,
   Cat_Allocation,
@@ -194,6 +203,7 @@ export {
   Cluster_Stats,
   Cluster_WeightedRouting,
   DanglingIndices_ListDanglingIndices,
+  FileCache_Prune,
   FlowFramework_Common,
   FlowFramework_Errors,
   Geospatial_Common,
@@ -210,10 +220,12 @@ export {
   Indices_Recovery,
   Indices_ResolveIndex,
   Indices_Rollover,
+  Indices_Scale,
   Indices_Segments,
   Indices_ShardStores,
   Indices_SimulateTemplate,
   Indices_Stats,
+  Indices_SyncedFlush,
   Indices_UpdateAliases,
   Indices_ValidateQuery,
   Ingest_Common,
@@ -238,6 +250,7 @@ export {
   RemoteStore_Common,
   Replication_Common,
   Rollups_Common,
+  Rules_Common,
   SearchPipeline_Common,
   SearchRelevance_Common,
   SecurityAnalytics_Alerts,
@@ -252,6 +265,7 @@ export {
   Tasks_Common,
   Transforms_Common,
   Ubi_Common,
+  Views_Common,
   Wlm_Common,
   Global,
 };

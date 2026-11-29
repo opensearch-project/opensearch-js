@@ -60,6 +60,7 @@ const recoveryFn = require('./recovery');
 const refreshFn = require('./refresh');
 const resolveIndexFn = require('./resolveIndex');
 const rolloverFn = require('./rollover');
+const scaleFn = require('./scale');
 const segmentsFn = require('./segments');
 const shardStoresFn = require('./shardStores');
 const shrinkFn = require('./shrink');
@@ -67,6 +68,7 @@ const simulateIndexTemplateFn = require('./simulateIndexTemplate');
 const simulateTemplateFn = require('./simulateTemplate');
 const splitFn = require('./split');
 const statsFn = require('./stats');
+const syncedFlushFn = require('./syncedFlush');
 const updateAliasesFn = require('./updateAliases');
 const upgradeFn = require('./upgrade');
 const validateQueryFn = require('./validateQuery');
@@ -111,6 +113,7 @@ function IndicesApi(bindObj) {
   this.refresh = refreshFn.bind(bindObj);
   this.resolveIndex = resolveIndexFn.bind(bindObj);
   this.rollover = rolloverFn.bind(bindObj);
+  this.scale = scaleFn.bind(bindObj);
   this.segments = segmentsFn.bind(bindObj);
   this.shardStores = shardStoresFn.bind(bindObj);
   this.shrink = shrinkFn.bind(bindObj);
@@ -118,6 +121,7 @@ function IndicesApi(bindObj) {
   this.simulateTemplate = simulateTemplateFn.bind(bindObj);
   this.split = splitFn.bind(bindObj);
   this.stats = statsFn.bind(bindObj);
+  this.syncedFlush = syncedFlushFn.bind(bindObj);
   this.updateAliases = updateAliasesFn.bind(bindObj);
   this.upgrade = upgradeFn.bind(bindObj);
   this.validateQuery = validateQueryFn.bind(bindObj);
@@ -180,6 +184,8 @@ function IndicesApi(bindObj) {
   this.simulate_index_template = simulateIndexTemplateFn.bind(bindObj);
   // Deprecated: Use simulateTemplate instead.
   this.simulate_template = simulateTemplateFn.bind(bindObj);
+  // Deprecated: Use syncedFlush instead.
+  this.synced_flush = syncedFlushFn.bind(bindObj);
   // Deprecated: Use updateAliases instead.
   this.update_aliases = updateAliasesFn.bind(bindObj);
   // Deprecated: Use validateQuery instead.

@@ -24,9 +24,11 @@ const kApiModules = Symbol('api modules')
 // resolution cost (and any installed require-hook overhead, e.g. APM/OTel
 // auto-instrumentation) on every `new Client()` / `client.child()` call.
 const asynchronousSearchCtor = require('./asynchronousSearch/_api');
+const blockCacheCtor = require('./blockCache/_api');
 const catCtor = require('./cat/_api');
 const clusterCtor = require('./cluster/_api');
 const danglingIndicesCtor = require('./danglingIndices/_api');
+const fileCacheCtor = require('./fileCache/_api');
 const flowFrameworkCtor = require('./flowFramework/_api');
 const geospatialCtor = require('./geospatial/_api');
 const httpCtor = require('./http/_api');
@@ -48,6 +50,7 @@ const queryCtor = require('./query/_api');
 const remoteStoreCtor = require('./remoteStore/_api');
 const replicationCtor = require('./replication/_api');
 const rollupsCtor = require('./rollups/_api');
+const rulesCtor = require('./rules/_api');
 const searchPipelineCtor = require('./searchPipeline/_api');
 const searchRelevanceCtor = require('./searchRelevance/_api');
 const securityAnalyticsCtor = require('./securityAnalytics/_api');
@@ -58,6 +61,7 @@ const sqlCtor = require('./sql/_api');
 const tasksCtor = require('./tasks/_api');
 const transformsCtor = require('./transforms/_api');
 const ubiCtor = require('./ubi/_api');
+const viewsCtor = require('./views/_api');
 const wlmCtor = require('./wlm/_api');
 
 const bulkFn = require('./_core/bulk');
@@ -94,6 +98,7 @@ const rankEvalFn = require('./_core/rankEval');
 const reindexFn = require('./_core/reindex');
 const reindexRethrottleFn = require('./_core/reindexRethrottle');
 const renderSearchTemplateFn = require('./_core/renderSearchTemplate');
+const scriptsPainlessContextFn = require('./_core/scriptsPainlessContext');
 const scriptsPainlessExecuteFn = require('./_core/scriptsPainlessExecute');
 const scrollFn = require('./_core/scroll');
 const searchFn = require('./_core/search');
@@ -145,6 +150,7 @@ class OpenSearchAPI {
     this.reindex = reindexFn.bind(this)
     this.reindexRethrottle = reindexRethrottleFn.bind(this)
     this.renderSearchTemplate = renderSearchTemplateFn.bind(this)
+    this.scriptsPainlessContext = scriptsPainlessContextFn.bind(this)
     this.scriptsPainlessExecute = scriptsPainlessExecuteFn.bind(this)
     this.scroll = scrollFn.bind(this)
     this.search = searchFn.bind(this)
@@ -195,6 +201,8 @@ class OpenSearchAPI {
     this.reindex_rethrottle = reindexRethrottleFn.bind(this)
     // Deprecated: Use renderSearchTemplate instead.
     this.render_search_template = renderSearchTemplateFn.bind(this)
+    // Deprecated: Use scriptsPainlessContext instead.
+    this.scripts_painless_context = scriptsPainlessContextFn.bind(this)
     // Deprecated: Use scriptsPainlessExecute instead.
     this.scripts_painless_execute = scriptsPainlessExecuteFn.bind(this)
     // Deprecated: Use searchShards instead.
@@ -212,9 +220,11 @@ class OpenSearchAPI {
     const self = this
     Object.defineProperties(this, {
       asynchronousSearch: { get() { return kApiModulesMap.asynchronousSearch ?? (kApiModulesMap.asynchronousSearch = new asynchronousSearchCtor(self)) } },
+      blockCache: { get() { return kApiModulesMap.blockCache ?? (kApiModulesMap.blockCache = new blockCacheCtor(self)) } },
       cat: { get() { return kApiModulesMap.cat ?? (kApiModulesMap.cat = new catCtor(self)) } },
       cluster: { get() { return kApiModulesMap.cluster ?? (kApiModulesMap.cluster = new clusterCtor(self)) } },
       danglingIndices: { get() { return kApiModulesMap.danglingIndices ?? (kApiModulesMap.danglingIndices = new danglingIndicesCtor(self)) } },
+      fileCache: { get() { return kApiModulesMap.fileCache ?? (kApiModulesMap.fileCache = new fileCacheCtor(self)) } },
       flowFramework: { get() { return kApiModulesMap.flowFramework ?? (kApiModulesMap.flowFramework = new flowFrameworkCtor(self)) } },
       geospatial: { get() { return kApiModulesMap.geospatial ?? (kApiModulesMap.geospatial = new geospatialCtor(self)) } },
       http: { get() { return kApiModulesMap.http ?? (kApiModulesMap.http = new httpCtor(self)) } },
@@ -236,6 +246,7 @@ class OpenSearchAPI {
       remoteStore: { get() { return kApiModulesMap.remoteStore ?? (kApiModulesMap.remoteStore = new remoteStoreCtor(self)) } },
       replication: { get() { return kApiModulesMap.replication ?? (kApiModulesMap.replication = new replicationCtor(self)) } },
       rollups: { get() { return kApiModulesMap.rollups ?? (kApiModulesMap.rollups = new rollupsCtor(self)) } },
+      rules: { get() { return kApiModulesMap.rules ?? (kApiModulesMap.rules = new rulesCtor(self)) } },
       searchPipeline: { get() { return kApiModulesMap.searchPipeline ?? (kApiModulesMap.searchPipeline = new searchPipelineCtor(self)) } },
       searchRelevance: { get() { return kApiModulesMap.searchRelevance ?? (kApiModulesMap.searchRelevance = new searchRelevanceCtor(self)) } },
       securityAnalytics: { get() { return kApiModulesMap.securityAnalytics ?? (kApiModulesMap.securityAnalytics = new securityAnalyticsCtor(self)) } },
@@ -246,12 +257,17 @@ class OpenSearchAPI {
       tasks: { get() { return kApiModulesMap.tasks ?? (kApiModulesMap.tasks = new tasksCtor(self)) } },
       transforms: { get() { return kApiModulesMap.transforms ?? (kApiModulesMap.transforms = new transformsCtor(self)) } },
       ubi: { get() { return kApiModulesMap.ubi ?? (kApiModulesMap.ubi = new ubiCtor(self)) } },
+      views: { get() { return kApiModulesMap.views ?? (kApiModulesMap.views = new viewsCtor(self)) } },
       wlm: { get() { return kApiModulesMap.wlm ?? (kApiModulesMap.wlm = new wlmCtor(self)) } },
 
       // Deprecated: Use asynchronousSearch instead.
       asynchronous_search: { get() { return kApiModulesMap.asynchronousSearch ?? (kApiModulesMap.asynchronousSearch = new asynchronousSearchCtor(self)) } },
+      // Deprecated: Use blockCache instead.
+      block_cache: { get() { return kApiModulesMap.blockCache ?? (kApiModulesMap.blockCache = new blockCacheCtor(self)) } },
       // Deprecated: Use danglingIndices instead.
       dangling_indices: { get() { return kApiModulesMap.danglingIndices ?? (kApiModulesMap.danglingIndices = new danglingIndicesCtor(self)) } },
+      // Deprecated: Use fileCache instead.
+      file_cache: { get() { return kApiModulesMap.fileCache ?? (kApiModulesMap.fileCache = new fileCacheCtor(self)) } },
       // Deprecated: Use flowFramework instead.
       flow_framework: { get() { return kApiModulesMap.flowFramework ?? (kApiModulesMap.flowFramework = new flowFrameworkCtor(self)) } },
       // Deprecated: Use remoteStore instead.

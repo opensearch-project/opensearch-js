@@ -16,7 +16,7 @@
 
 'use strict';
 
-const { normalizeArguments, parsePathParam, handleMissingParam } = require('../utils');
+const { normalizeArguments, parsePathParam } = require('../utils');
 
 /**
  * Closes an index.
@@ -24,7 +24,7 @@ const { normalizeArguments, parsePathParam, handleMissingParam } = require('../u
  *
  * @memberOf API-Indices
  *
- * @param {object} params
+ * @param {object} [params]
  * @param {boolean} [params.allow_no_indices] - If `false`, the request returns an error if any wildcard expression, index alias, or `_all` value targets only missing or closed indexes. This behavior applies even if the request targets other open indexes.
  * @param {string} [params.cluster_manager_timeout] - Operation timeout for connection to cluster-manager node.
  * @param {string} [params.expand_wildcards] - Type of index that wildcard patterns can match. If the request can target data streams, this argument determines whether wildcard expressions match hidden data streams. Supports comma-separated values, such as `open,hidden`. Valid values are: `all`, `open`, `closed`, `hidden`, `none`.
@@ -32,7 +32,7 @@ const { normalizeArguments, parsePathParam, handleMissingParam } = require('../u
  * @param {string} [params.master_timeout] DEPRECATED - Period to wait for a connection to the cluster-manager node. If no response is received before the timeout expires, the request fails and returns an error.
  * @param {string} [params.timeout] - Period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error.
  * @param {string} [params.wait_for_active_shards] - The number of shard copies that must be active before proceeding with the operation. Set to `all` or any positive integer up to the total number of shards in the index (`number_of_replicas+1`).
- * @param {string} params.index - A comma-separated list or wildcard expression of index names used to limit the request.
+ * @param {string} [params.index] - A comma-separated list or wildcard expression of index names used to limit the request.
  *
  * @param {TransportRequestOptions} [options] - Options for {@link Transport#request}
  * @param {function} [callback] - Callback that handles errors and response
@@ -41,12 +41,11 @@ const { normalizeArguments, parsePathParam, handleMissingParam } = require('../u
  */
 function closeFunc(params, options, callback) {
   [params, options, callback] = normalizeArguments(params, options, callback);
-  if (params.index == null) return handleMissingParam('index', this, callback);
 
   let { body, index, ...querystring } = params;
   index = parsePathParam(index);
 
-  const path = '/' + index + '/_close';
+  const path = ['', index, '_close'].filter(c => c != null).join('/');
   const method = 'POST';
   body = body || '';
 

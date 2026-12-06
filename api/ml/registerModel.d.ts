@@ -32,6 +32,7 @@ export type Ml_RegisterModel_RequestBody = {
   model_format?: Ml_Common.ModelFormat;
   model_group_id?: Common.Id;
   name: string;
+  provisioned_by?: string;
   url?: string;
   version?: Common.VersionString;
 }

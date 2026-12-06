@@ -397,7 +397,19 @@ export type SemanticModelSelection = {
 
 export type SemanticModelType = 'DENSE' | 'SPARSE'
 
-export type SemanticProperty = Record<string, any>
+export type SemanticProperty = {
+  chunking?: boolean | SemanticChunkingStrategy[];
+  dense_embedding_config?: SemanticDenseEmbeddingConfig;
+  model_id?: string;
+  model_selection?: SemanticModelSelection;
+  raw_field_type?: string;
+  search_model_id?: string;
+  semantic_field_search_analyzer?: string;
+  semantic_info_field_name?: string;
+  skip_existing_embedding?: boolean;
+  sparse_encoding_config?: SemanticSparseEncodingConfig;
+  type: 'semantic';
+}
 
 export type SemanticSparseEncodingConfig = {
   prune_ratio?: number;

@@ -55,6 +55,14 @@ export default class OpenSearchAPI {
 
   };
 
+  blockCache: {
+    prune (params?: API.BlockCache_Prune_Request, options?: TransportRequestOptions): TransportRequestPromise<API.BlockCache_Prune_Response>;
+    prune (callback: callbackFn<API.BlockCache_Prune_Response>): TransportRequestCallback;
+    prune (params: API.BlockCache_Prune_Request, callback: callbackFn<API.BlockCache_Prune_Response>): TransportRequestCallback;
+    prune (params: API.BlockCache_Prune_Request, options: TransportRequestOptions, callback: callbackFn<API.BlockCache_Prune_Response>): TransportRequestCallback;
+
+  };
+
   cat: {
     help (params?: API.Cat_Help_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Cat_Help_Response>;
     help (callback: callbackFn<API.Cat_Help_Response>): TransportRequestCallback;
@@ -212,6 +220,11 @@ export default class OpenSearchAPI {
     reroute (params: API.Cluster_Reroute_Request, callback: callbackFn<API.Cluster_Reroute_Response>): TransportRequestCallback;
     reroute (params: API.Cluster_Reroute_Request, options: TransportRequestOptions, callback: callbackFn<API.Cluster_Reroute_Response>): TransportRequestCallback;
 
+    deleteWeightedRouting (params?: API.Cluster_DeleteWeightedRouting_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Cluster_DeleteWeightedRouting_Response>;
+    deleteWeightedRouting (callback: callbackFn<API.Cluster_DeleteWeightedRouting_Response>): TransportRequestCallback;
+    deleteWeightedRouting (params: API.Cluster_DeleteWeightedRouting_Request, callback: callbackFn<API.Cluster_DeleteWeightedRouting_Response>): TransportRequestCallback;
+    deleteWeightedRouting (params: API.Cluster_DeleteWeightedRouting_Request, options: TransportRequestOptions, callback: callbackFn<API.Cluster_DeleteWeightedRouting_Response>): TransportRequestCallback;
+
     getWeightedRouting (params: API.Cluster_GetWeightedRouting_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Cluster_GetWeightedRouting_Response>;
     getWeightedRouting (params: API.Cluster_GetWeightedRouting_Request, callback: callbackFn<API.Cluster_GetWeightedRouting_Response>): TransportRequestCallback;
     getWeightedRouting (params: API.Cluster_GetWeightedRouting_Request, options: TransportRequestOptions, callback: callbackFn<API.Cluster_GetWeightedRouting_Response>): TransportRequestCallback;
@@ -219,11 +232,6 @@ export default class OpenSearchAPI {
     putWeightedRouting (params: API.Cluster_PutWeightedRouting_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Cluster_PutWeightedRouting_Response>;
     putWeightedRouting (params: API.Cluster_PutWeightedRouting_Request, callback: callbackFn<API.Cluster_PutWeightedRouting_Response>): TransportRequestCallback;
     putWeightedRouting (params: API.Cluster_PutWeightedRouting_Request, options: TransportRequestOptions, callback: callbackFn<API.Cluster_PutWeightedRouting_Response>): TransportRequestCallback;
-
-    deleteWeightedRouting (params?: API.Cluster_DeleteWeightedRouting_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Cluster_DeleteWeightedRouting_Response>;
-    deleteWeightedRouting (callback: callbackFn<API.Cluster_DeleteWeightedRouting_Response>): TransportRequestCallback;
-    deleteWeightedRouting (params: API.Cluster_DeleteWeightedRouting_Request, callback: callbackFn<API.Cluster_DeleteWeightedRouting_Response>): TransportRequestCallback;
-    deleteWeightedRouting (params: API.Cluster_DeleteWeightedRouting_Request, options: TransportRequestOptions, callback: callbackFn<API.Cluster_DeleteWeightedRouting_Response>): TransportRequestCallback;
 
     getSettings (params?: API.Cluster_GetSettings_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Cluster_GetSettings_Response>;
     getSettings (callback: callbackFn<API.Cluster_GetSettings_Response>): TransportRequestCallback;
@@ -295,6 +303,14 @@ export default class OpenSearchAPI {
     importDanglingIndex (params: API.DanglingIndices_ImportDanglingIndex_Request, options?: TransportRequestOptions): TransportRequestPromise<API.DanglingIndices_ImportDanglingIndex_Response>;
     importDanglingIndex (params: API.DanglingIndices_ImportDanglingIndex_Request, callback: callbackFn<API.DanglingIndices_ImportDanglingIndex_Response>): TransportRequestCallback;
     importDanglingIndex (params: API.DanglingIndices_ImportDanglingIndex_Request, options: TransportRequestOptions, callback: callbackFn<API.DanglingIndices_ImportDanglingIndex_Response>): TransportRequestCallback;
+
+  };
+
+  fileCache: {
+    prune (params?: API.FileCache_Prune_Request, options?: TransportRequestOptions): TransportRequestPromise<API.FileCache_Prune_Response>;
+    prune (callback: callbackFn<API.FileCache_Prune_Response>): TransportRequestCallback;
+    prune (params: API.FileCache_Prune_Request, callback: callbackFn<API.FileCache_Prune_Response>): TransportRequestCallback;
+    prune (params: API.FileCache_Prune_Request, options: TransportRequestOptions, callback: callbackFn<API.FileCache_Prune_Response>): TransportRequestCallback;
 
   };
 
@@ -387,7 +403,8 @@ export default class OpenSearchAPI {
     putAlias (params: API.Indices_PutAlias_Request, callback: callbackFn<API.Indices_PutAlias_Response>): TransportRequestCallback;
     putAlias (params: API.Indices_PutAlias_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_PutAlias_Response>): TransportRequestCallback;
 
-    existsAlias (params: API.Indices_ExistsAlias_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_ExistsAlias_Response>;
+    existsAlias (params?: API.Indices_ExistsAlias_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_ExistsAlias_Response>;
+    existsAlias (callback: callbackFn<API.Indices_ExistsAlias_Response>): TransportRequestCallback;
     existsAlias (params: API.Indices_ExistsAlias_Request, callback: callbackFn<API.Indices_ExistsAlias_Response>): TransportRequestCallback;
     existsAlias (params: API.Indices_ExistsAlias_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_ExistsAlias_Response>): TransportRequestCallback;
 
@@ -404,6 +421,11 @@ export default class OpenSearchAPI {
     clearCache (callback: callbackFn<API.Indices_ClearCache_Response>): TransportRequestCallback;
     clearCache (params: API.Indices_ClearCache_Request, callback: callbackFn<API.Indices_ClearCache_Response>): TransportRequestCallback;
     clearCache (params: API.Indices_ClearCache_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_ClearCache_Response>): TransportRequestCallback;
+
+    close (params?: API.Indices_Close_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_Close_Response>;
+    close (callback: callbackFn<API.Indices_Close_Response>): TransportRequestCallback;
+    close (params: API.Indices_Close_Request, callback: callbackFn<API.Indices_Close_Response>): TransportRequestCallback;
+    close (params: API.Indices_Close_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_Close_Response>): TransportRequestCallback;
 
     getDataStream (params?: API.Indices_GetDataStream_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_GetDataStream_Response>;
     getDataStream (callback: callbackFn<API.Indices_GetDataStream_Response>): TransportRequestCallback;
@@ -431,6 +453,11 @@ export default class OpenSearchAPI {
     flush (callback: callbackFn<API.Indices_Flush_Response>): TransportRequestCallback;
     flush (params: API.Indices_Flush_Request, callback: callbackFn<API.Indices_Flush_Response>): TransportRequestCallback;
     flush (params: API.Indices_Flush_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_Flush_Response>): TransportRequestCallback;
+
+    syncedFlush (params?: API.Indices_SyncedFlush_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_SyncedFlush_Response>;
+    syncedFlush (callback: callbackFn<API.Indices_SyncedFlush_Response>): TransportRequestCallback;
+    syncedFlush (params: API.Indices_SyncedFlush_Request, callback: callbackFn<API.Indices_SyncedFlush_Response>): TransportRequestCallback;
+    syncedFlush (params: API.Indices_SyncedFlush_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_SyncedFlush_Response>): TransportRequestCallback;
 
     forcemerge (params?: API.Indices_Forcemerge_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_Forcemerge_Response>;
     forcemerge (callback: callbackFn<API.Indices_Forcemerge_Response>): TransportRequestCallback;
@@ -471,6 +498,11 @@ export default class OpenSearchAPI {
     getFieldMapping (params: API.Indices_GetFieldMapping_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_GetFieldMapping_Response>;
     getFieldMapping (params: API.Indices_GetFieldMapping_Request, callback: callbackFn<API.Indices_GetFieldMapping_Response>): TransportRequestCallback;
     getFieldMapping (params: API.Indices_GetFieldMapping_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_GetFieldMapping_Response>): TransportRequestCallback;
+
+    open (params?: API.Indices_Open_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_Open_Response>;
+    open (callback: callbackFn<API.Indices_Open_Response>): TransportRequestCallback;
+    open (params: API.Indices_Open_Request, callback: callbackFn<API.Indices_Open_Response>): TransportRequestCallback;
+    open (params: API.Indices_Open_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_Open_Response>): TransportRequestCallback;
 
     recovery (params?: API.Indices_Recovery_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_Recovery_Response>;
     recovery (callback: callbackFn<API.Indices_Recovery_Response>): TransportRequestCallback;
@@ -527,6 +559,15 @@ export default class OpenSearchAPI {
     putTemplate (params: API.Indices_PutTemplate_Request, callback: callbackFn<API.Indices_PutTemplate_Response>): TransportRequestCallback;
     putTemplate (params: API.Indices_PutTemplate_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_PutTemplate_Response>): TransportRequestCallback;
 
+    tierCancel (params: API.Indices_TierCancel_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_TierCancel_Response>;
+    tierCancel (params: API.Indices_TierCancel_Request, callback: callbackFn<API.Indices_TierCancel_Response>): TransportRequestCallback;
+    tierCancel (params: API.Indices_TierCancel_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_TierCancel_Response>): TransportRequestCallback;
+
+    listTierStatus (params?: API.Indices_ListTierStatus_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_ListTierStatus_Response>;
+    listTierStatus (callback: callbackFn<API.Indices_ListTierStatus_Response>): TransportRequestCallback;
+    listTierStatus (params: API.Indices_ListTierStatus_Request, callback: callbackFn<API.Indices_ListTierStatus_Response>): TransportRequestCallback;
+    listTierStatus (params: API.Indices_ListTierStatus_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_ListTierStatus_Response>): TransportRequestCallback;
+
     getUpgrade (params?: API.Indices_GetUpgrade_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_GetUpgrade_Response>;
     getUpgrade (callback: callbackFn<API.Indices_GetUpgrade_Response>): TransportRequestCallback;
     getUpgrade (params: API.Indices_GetUpgrade_Request, callback: callbackFn<API.Indices_GetUpgrade_Response>): TransportRequestCallback;
@@ -574,17 +615,13 @@ export default class OpenSearchAPI {
     clone (params: API.Indices_Clone_Request, callback: callbackFn<API.Indices_Clone_Response>): TransportRequestCallback;
     clone (params: API.Indices_Clone_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_Clone_Response>): TransportRequestCallback;
 
-    close (params: API.Indices_Close_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_Close_Response>;
-    close (params: API.Indices_Close_Request, callback: callbackFn<API.Indices_Close_Response>): TransportRequestCallback;
-    close (params: API.Indices_Close_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_Close_Response>): TransportRequestCallback;
-
     putMapping (params: API.Indices_PutMapping_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_PutMapping_Response>;
     putMapping (params: API.Indices_PutMapping_Request, callback: callbackFn<API.Indices_PutMapping_Response>): TransportRequestCallback;
     putMapping (params: API.Indices_PutMapping_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_PutMapping_Response>): TransportRequestCallback;
 
-    open (params: API.Indices_Open_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_Open_Response>;
-    open (params: API.Indices_Open_Request, callback: callbackFn<API.Indices_Open_Response>): TransportRequestCallback;
-    open (params: API.Indices_Open_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_Open_Response>): TransportRequestCallback;
+    scale (params: API.Indices_Scale_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_Scale_Response>;
+    scale (params: API.Indices_Scale_Request, callback: callbackFn<API.Indices_Scale_Response>): TransportRequestCallback;
+    scale (params: API.Indices_Scale_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_Scale_Response>): TransportRequestCallback;
 
     shrink (params: API.Indices_Shrink_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_Shrink_Response>;
     shrink (params: API.Indices_Shrink_Request, callback: callbackFn<API.Indices_Shrink_Response>): TransportRequestCallback;
@@ -593,6 +630,18 @@ export default class OpenSearchAPI {
     split (params: API.Indices_Split_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_Split_Response>;
     split (params: API.Indices_Split_Request, callback: callbackFn<API.Indices_Split_Response>): TransportRequestCallback;
     split (params: API.Indices_Split_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_Split_Response>): TransportRequestCallback;
+
+    getTierStatus (params: API.Indices_GetTierStatus_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_GetTierStatus_Response>;
+    getTierStatus (params: API.Indices_GetTierStatus_Request, callback: callbackFn<API.Indices_GetTierStatus_Response>): TransportRequestCallback;
+    getTierStatus (params: API.Indices_GetTierStatus_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_GetTierStatus_Response>): TransportRequestCallback;
+
+    tierHot (params: API.Indices_TierHot_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_TierHot_Response>;
+    tierHot (params: API.Indices_TierHot_Request, callback: callbackFn<API.Indices_TierHot_Response>): TransportRequestCallback;
+    tierHot (params: API.Indices_TierHot_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_TierHot_Response>): TransportRequestCallback;
+
+    tierWarm (params: API.Indices_TierWarm_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Indices_TierWarm_Response>;
+    tierWarm (params: API.Indices_TierWarm_Request, callback: callbackFn<API.Indices_TierWarm_Response>): TransportRequestCallback;
+    tierWarm (params: API.Indices_TierWarm_Request, options: TransportRequestOptions, callback: callbackFn<API.Indices_TierWarm_Response>): TransportRequestCallback;
 
   };
 
@@ -1354,6 +1403,14 @@ export default class OpenSearchAPI {
     restore (params: API.RemoteStore_Restore_Request, callback: callbackFn<API.RemoteStore_Restore_Response>): TransportRequestCallback;
     restore (params: API.RemoteStore_Restore_Request, options: TransportRequestOptions, callback: callbackFn<API.RemoteStore_Restore_Response>): TransportRequestCallback;
 
+    metadata (params: API.RemoteStore_Metadata_Request, options?: TransportRequestOptions): TransportRequestPromise<API.RemoteStore_Metadata_Response>;
+    metadata (params: API.RemoteStore_Metadata_Request, callback: callbackFn<API.RemoteStore_Metadata_Response>): TransportRequestCallback;
+    metadata (params: API.RemoteStore_Metadata_Request, options: TransportRequestOptions, callback: callbackFn<API.RemoteStore_Metadata_Response>): TransportRequestCallback;
+
+    stats (params: API.RemoteStore_Stats_Request, options?: TransportRequestOptions): TransportRequestPromise<API.RemoteStore_Stats_Response>;
+    stats (params: API.RemoteStore_Stats_Request, callback: callbackFn<API.RemoteStore_Stats_Response>): TransportRequestCallback;
+    stats (params: API.RemoteStore_Stats_Request, options: TransportRequestOptions, callback: callbackFn<API.RemoteStore_Stats_Response>): TransportRequestCallback;
+
   };
 
   replication: {
@@ -1430,6 +1487,29 @@ export default class OpenSearchAPI {
     stop (params: API.Rollups_Stop_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Rollups_Stop_Response>;
     stop (params: API.Rollups_Stop_Request, callback: callbackFn<API.Rollups_Stop_Response>): TransportRequestCallback;
     stop (params: API.Rollups_Stop_Request, options: TransportRequestOptions, callback: callbackFn<API.Rollups_Stop_Response>): TransportRequestCallback;
+
+  };
+
+  rules: {
+    list (params: API.Rules_List_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Rules_List_Response>;
+    list (params: API.Rules_List_Request, callback: callbackFn<API.Rules_List_Response>): TransportRequestCallback;
+    list (params: API.Rules_List_Request, options: TransportRequestOptions, callback: callbackFn<API.Rules_List_Response>): TransportRequestCallback;
+
+    create (params: API.Rules_Create_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Rules_Create_Response>;
+    create (params: API.Rules_Create_Request, callback: callbackFn<API.Rules_Create_Response>): TransportRequestCallback;
+    create (params: API.Rules_Create_Request, options: TransportRequestOptions, callback: callbackFn<API.Rules_Create_Response>): TransportRequestCallback;
+
+    delete (params: API.Rules_Delete_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Rules_Delete_Response>;
+    delete (params: API.Rules_Delete_Request, callback: callbackFn<API.Rules_Delete_Response>): TransportRequestCallback;
+    delete (params: API.Rules_Delete_Request, options: TransportRequestOptions, callback: callbackFn<API.Rules_Delete_Response>): TransportRequestCallback;
+
+    get (params: API.Rules_Get_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Rules_Get_Response>;
+    get (params: API.Rules_Get_Request, callback: callbackFn<API.Rules_Get_Response>): TransportRequestCallback;
+    get (params: API.Rules_Get_Request, options: TransportRequestOptions, callback: callbackFn<API.Rules_Get_Response>): TransportRequestCallback;
+
+    update (params: API.Rules_Update_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Rules_Update_Response>;
+    update (params: API.Rules_Update_Request, callback: callbackFn<API.Rules_Update_Response>): TransportRequestCallback;
+    update (params: API.Rules_Update_Request, options: TransportRequestOptions, callback: callbackFn<API.Rules_Update_Response>): TransportRequestCallback;
 
   };
 
@@ -2119,6 +2199,34 @@ export default class OpenSearchAPI {
 
   };
 
+  views: {
+    list (params?: API.Views_List_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Views_List_Response>;
+    list (callback: callbackFn<API.Views_List_Response>): TransportRequestCallback;
+    list (params: API.Views_List_Request, callback: callbackFn<API.Views_List_Response>): TransportRequestCallback;
+    list (params: API.Views_List_Request, options: TransportRequestOptions, callback: callbackFn<API.Views_List_Response>): TransportRequestCallback;
+
+    create (params: API.Views_Create_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Views_Create_Response>;
+    create (params: API.Views_Create_Request, callback: callbackFn<API.Views_Create_Response>): TransportRequestCallback;
+    create (params: API.Views_Create_Request, options: TransportRequestOptions, callback: callbackFn<API.Views_Create_Response>): TransportRequestCallback;
+
+    delete (params: API.Views_Delete_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Views_Delete_Response>;
+    delete (params: API.Views_Delete_Request, callback: callbackFn<API.Views_Delete_Response>): TransportRequestCallback;
+    delete (params: API.Views_Delete_Request, options: TransportRequestOptions, callback: callbackFn<API.Views_Delete_Response>): TransportRequestCallback;
+
+    get (params: API.Views_Get_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Views_Get_Response>;
+    get (params: API.Views_Get_Request, callback: callbackFn<API.Views_Get_Response>): TransportRequestCallback;
+    get (params: API.Views_Get_Request, options: TransportRequestOptions, callback: callbackFn<API.Views_Get_Response>): TransportRequestCallback;
+
+    update (params: API.Views_Update_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Views_Update_Response>;
+    update (params: API.Views_Update_Request, callback: callbackFn<API.Views_Update_Response>): TransportRequestCallback;
+    update (params: API.Views_Update_Request, options: TransportRequestOptions, callback: callbackFn<API.Views_Update_Response>): TransportRequestCallback;
+
+    search (params: API.Views_Search_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Views_Search_Response>;
+    search (params: API.Views_Search_Request, callback: callbackFn<API.Views_Search_Response>): TransportRequestCallback;
+    search (params: API.Views_Search_Request, options: TransportRequestOptions, callback: callbackFn<API.Views_Search_Response>): TransportRequestCallback;
+
+  };
+
   wlm: {
     stats (params?: API.Wlm_Stats_Request, options?: TransportRequestOptions): TransportRequestPromise<API.Wlm_Stats_Response>;
     stats (callback: callbackFn<API.Wlm_Stats_Response>): TransportRequestCallback;
@@ -2288,6 +2396,11 @@ export default class OpenSearchAPI {
   putScript (params: API.PutScript_Request, options?: TransportRequestOptions): TransportRequestPromise<API.PutScript_Response>;
   putScript (params: API.PutScript_Request, callback: callbackFn<API.PutScript_Response>): TransportRequestCallback;
   putScript (params: API.PutScript_Request, options: TransportRequestOptions, callback: callbackFn<API.PutScript_Response>): TransportRequestCallback;
+
+  scriptsPainlessContext (params?: API.ScriptsPainlessContext_Request, options?: TransportRequestOptions): TransportRequestPromise<API.ScriptsPainlessContext_Response>;
+  scriptsPainlessContext (callback: callbackFn<API.ScriptsPainlessContext_Response>): TransportRequestCallback;
+  scriptsPainlessContext (params: API.ScriptsPainlessContext_Request, callback: callbackFn<API.ScriptsPainlessContext_Response>): TransportRequestCallback;
+  scriptsPainlessContext (params: API.ScriptsPainlessContext_Request, options: TransportRequestOptions, callback: callbackFn<API.ScriptsPainlessContext_Response>): TransportRequestCallback;
 
   scriptsPainlessExecute (params?: API.ScriptsPainlessExecute_Request, options?: TransportRequestOptions): TransportRequestPromise<API.ScriptsPainlessExecute_Response>;
   scriptsPainlessExecute (callback: callbackFn<API.ScriptsPainlessExecute_Response>): TransportRequestCallback;

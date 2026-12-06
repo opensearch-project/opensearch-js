@@ -48,7 +48,16 @@ function getSettingsFunc(params, options, callback) {
   name = parsePathParam(name);
   index = parsePathParam(index);
 
-  const path = ['', index, '_settings', name].filter(c => c != null).join('/');
+  let path;
+  if (index != null && name != null) {
+    path = '/' + index + '/_setting/' + name;
+  } else if (name != null) {
+    path = '/_settings/' + name;
+  } else if (index != null) {
+    path = '/' + index + '/_settings';
+  } else {
+    path = '/_settings';
+  }
   const method = 'GET';
   body = body || '';
 

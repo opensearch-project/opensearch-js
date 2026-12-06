@@ -181,6 +181,7 @@ export type GetAgentResponse = {
   is_hidden?: boolean;
   last_updated_time?: number;
   name?: Common.Name;
+  provisioned_by?: string;
   tools?: ToolItems[];
   type?: AgentType;
 }
@@ -193,6 +194,7 @@ export type GetConnectorResponse = {
   name?: Common.Name;
   parameters?: Parameters;
   protocol?: ConnectorProtocol;
+  provisioned_by?: string;
   version?: Common.VersionString;
 }
 
@@ -344,7 +346,9 @@ export type MlTaskType = 'BATCH_INGEST' | 'BATCH_PREDICTION' | 'DEPLOY_MODEL' | 
 
 export type Model = {
   algorithm?: string;
+  connector_id?: string;
   created_time?: number;
+  description?: string;
   is_hidden?: boolean;
   last_registered_time?: number;
   last_updated_time?: number;
@@ -356,6 +360,7 @@ export type Model = {
   model_state: ModelState;
   model_version?: string;
   name?: string;
+  provisioned_by?: string;
   total_chunks?: number;
 }
 

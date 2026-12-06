@@ -28,13 +28,8 @@ export type AccountDetails = {
   user_requested_tenant?: undefined | string;
 }
 
-export type ActionGroup = {
-  allowed_actions?: string[];
-  description?: string;
-  hidden?: boolean;
-  reserved?: boolean;
+export type ActionGroup = CreateActionGroupParams & {
   static?: boolean;
-  type?: string;
 }
 
 export type ActionGroupsMap = Record<string, ActionGroup>
@@ -143,13 +138,41 @@ export type ConfigUpgradePayload = {
   config?: string[];
 }
 
+export type CreateActionGroupParams = {
+  allowed_actions?: string[];
+  description?: string;
+  hidden?: boolean;
+  reserved?: boolean;
+  type?: string;
+}
+
 export type Created = {
   message?: string;
   status?: number | string;
 }
 
+export type CreateRoleParams = {
+  cluster_permissions?: string[];
+  description?: string;
+  hidden?: boolean;
+  index_permissions?: IndexPermission[];
+  reserved?: boolean;
+  tenant_permissions?: TenantPermission[];
+}
+
 export type CreateTenantParams = {
   description?: string;
+}
+
+export type CreateUserParams = {
+  attributes?: UserAttributes;
+  backend_roles?: string[];
+  description?: string;
+  hash?: string;
+  hidden?: boolean;
+  opendistro_security_roles?: string[];
+  password?: string;
+  reserved?: boolean;
 }
 
 export type DashboardsInfo = {
@@ -274,14 +297,8 @@ export type PermissionsInfo = {
   user_name?: string;
 }
 
-export type Role = {
-  cluster_permissions?: string[];
-  description?: string;
-  hidden?: boolean;
-  index_permissions?: IndexPermission[];
-  reserved?: boolean;
+export type Role = CreateRoleParams & {
   static?: boolean;
-  tenant_permissions?: TenantPermission[];
 }
 
 export type RoleMapping = {
@@ -347,15 +364,7 @@ export type UpgradePerform = {
   upgrades?: Record<string, Record<string, string[]>>;
 }
 
-export type User = {
-  attributes?: UserAttributes;
-  backend_roles?: string[];
-  description?: string;
-  hash?: string;
-  hidden?: boolean;
-  opendistro_security_roles?: string[];
-  password?: string;
-  reserved?: boolean;
+export type User = CreateUserParams & {
   static?: boolean;
 }
 

@@ -22,7 +22,7 @@ export interface Security_CreateActionGroups_Request extends Global.Params {
   body: Security_CreateActionGroups_RequestBody;
 }
 
-export type Security_CreateActionGroups_RequestBody = Record<string, Security_Common.ActionGroup>
+export type Security_CreateActionGroups_RequestBody = Record<string, Security_Common.CreateActionGroupParams>
 
 export interface Security_CreateActionGroups_Response extends ApiResponse {
   body: Security_CreateActionGroups_ResponseBody;

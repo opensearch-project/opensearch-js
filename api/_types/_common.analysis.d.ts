@@ -33,7 +33,7 @@ export type CharFilterDefinition = HtmlStripCharFilter | MappingCharFilter | Pat
 
 export type CharGroupTokenizer = TokenizerBase & {
   max_token_length?: number;
-  tokenize_on_chars: string[];
+  tokenize_on_chars?: string[];
   type: 'char_group';
 }
 
@@ -111,9 +111,9 @@ export type EdgeNGramTokenFilter = TokenFilterBase & {
 
 export type EdgeNGramTokenizer = TokenizerBase & {
   custom_token_chars?: string;
-  max_gram: number;
-  min_gram: number;
-  token_chars: TokenChar[];
+  max_gram?: number;
+  min_gram?: number;
+  token_chars?: TokenChar[];
   type: 'edge_ngram';
 }
 
@@ -153,6 +153,8 @@ export type HunspellTokenFilter = TokenFilterBase & {
 }
 
 export type HyphenationDecompounderTokenFilter = CompoundWordTokenFilterBase & {
+  no_overlapping_matches?: Common.StringifiedBoolean;
+  no_sub_matches?: Common.StringifiedBoolean;
   type: 'hyphenation_decompounder';
 }
 
@@ -207,7 +209,7 @@ export type IcuNormalizationTokenFilter = TokenFilterBase & {
 export type IcuNormalizationType = 'nfc' | 'nfkc' | 'nfkc_cf'
 
 export type IcuTokenizer = TokenizerBase & {
-  rule_files: string;
+  rule_files?: string;
   type: 'icu_tokenizer';
 }
 
@@ -248,7 +250,7 @@ export type KeywordMarkerTokenFilter = TokenFilterBase & {
 }
 
 export type KeywordTokenizer = TokenizerBase & {
-  buffer_size: number;
+  buffer_size?: number;
   type: 'keyword';
 }
 
@@ -288,7 +290,7 @@ export type KuromojiTokenizationMode = 'extended' | 'normal' | 'search'
 export type KuromojiTokenizer = TokenizerBase & {
   discard_compound_token?: boolean;
   discard_punctuation?: boolean;
-  mode: KuromojiTokenizationMode;
+  mode?: KuromojiTokenizationMode;
   nbest_cost?: number;
   nbest_examples?: string;
   type: 'kuromoji_tokenizer';
@@ -357,9 +359,9 @@ export type NGramTokenFilter = TokenFilterBase & {
 
 export type NGramTokenizer = TokenizerBase & {
   custom_token_chars?: string;
-  max_gram: number;
-  min_gram: number;
-  token_chars: TokenChar[];
+  max_gram?: number;
+  min_gram?: number;
+  token_chars?: TokenChar[];
   type: 'ngram';
 }
 
@@ -389,11 +391,11 @@ export type NoriTokenizer = TokenizerBase & {
 export type Normalizer = LowercaseNormalizer | CustomNormalizer
 
 export type PathHierarchyTokenizer = TokenizerBase & {
-  buffer_size: Common.StringifiedInteger;
-  delimiter: string;
+  buffer_size?: Common.StringifiedInteger;
+  delimiter?: string;
   replacement?: string;
-  reverse: Common.StringifiedBoolean;
-  skip: Common.StringifiedInteger;
+  reverse?: Common.StringifiedBoolean;
+  skip?: Common.StringifiedInteger;
   type: 'path_hierarchy';
 }
 

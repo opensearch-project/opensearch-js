@@ -16,7 +16,7 @@
 
 'use strict';
 
-const { normalizeArguments } = require('../utils');
+const { normalizeArguments, parsePathParam } = require('../utils');
 
 /**
  * Delete weighted shard routing weights.
@@ -25,6 +25,7 @@ const { normalizeArguments } = require('../utils');
  * @memberOf API-Cluster
  *
  * @param {object} [params]
+ * @param {string} [params.attribute] - The name of the awareness attribute whose weighted routing configuration should be deleted.
  * @param {object} [params.body] 
  *
  * @param {TransportRequestOptions} [options] - Options for {@link Transport#request}
@@ -35,9 +36,10 @@ const { normalizeArguments } = require('../utils');
 function deleteWeightedRoutingFunc(params, options, callback) {
   [params, options, callback] = normalizeArguments(params, options, callback);
 
-  let { body, ...querystring } = params;
+  let { body, attribute, ...querystring } = params;
+  attribute = parsePathParam(attribute);
 
-  const path = '/_cluster/routing/awareness/weights';
+  const path = ['/_cluster/routing/awareness', attribute, 'weights'].filter(c => c != null).join('/');
   const method = 'DELETE';
   body = body || '';
 

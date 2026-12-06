@@ -29,6 +29,7 @@ export type Ml_RegisterAgents_RequestBody = {
   memory?: Ml_Common.Memory;
   name: string;
   parameters?: Ml_Common.Parameters;
+  provisioned_by?: string;
   tools?: Ml_Common.ToolItems[];
   type: string;
 }

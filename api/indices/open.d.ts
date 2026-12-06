@@ -23,7 +23,7 @@ export interface Indices_Open_Request extends Global.Params {
   cluster_manager_timeout?: Common.Duration;
   expand_wildcards?: Common.ExpandWildcards;
   ignore_unavailable?: boolean;
-  index: Common.Indices;
+  index?: Common.Indices;
   master_timeout?: Common.Duration;
   task_execution_timeout?: Common.Duration;
   timeout?: Common.Duration;

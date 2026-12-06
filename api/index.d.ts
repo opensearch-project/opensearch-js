@@ -34,6 +34,7 @@ import { GetScriptLanguages_Request, GetScriptLanguages_Response, GetScriptLangu
 import { DeleteScript_Request, DeleteScript_Response, DeleteScript_ResponseBody } from './_core/deleteScript';
 import { GetScript_Request, GetScript_Response, GetScript_ResponseBody } from './_core/getScript';
 import { PutScript_Request, PutScript_RequestBody, PutScript_Response, PutScript_ResponseBody } from './_core/putScript';
+import { ScriptsPainlessContext_Request, ScriptsPainlessContext_Response, ScriptsPainlessContext_ResponseBody } from './_core/scriptsPainlessContext';
 import { ScriptsPainlessExecute_Request, ScriptsPainlessExecute_RequestBody, ScriptsPainlessExecute_Response, ScriptsPainlessExecute_ResponseBody } from './_core/scriptsPainlessExecute';
 import { Search_Request, Search_RequestBody, Search_Response, Search_ResponseBody } from './_core/search';
 import { SearchShards_Request, SearchShards_RequestBody, SearchShards_Response, SearchShards_ResponseBody } from './_core/searchShards';
@@ -63,12 +64,14 @@ import { Indices_ExistsAlias_Request, Indices_ExistsAlias_Response, Indices_Exis
 import { Indices_UpdateAliases_Request, Indices_UpdateAliases_RequestBody, Indices_UpdateAliases_Response, Indices_UpdateAliases_ResponseBody } from './indices/updateAliases';
 import { Indices_Analyze_Request, Indices_Analyze_RequestBody, Indices_Analyze_Response, Indices_Analyze_ResponseBody } from './indices/analyze';
 import { Indices_ClearCache_Request, Indices_ClearCache_Response, Indices_ClearCache_ResponseBody } from './indices/clearCache';
+import { Indices_Close_Request, Indices_Close_Response, Indices_Close_ResponseBody } from './indices/close';
 import { Indices_GetDataStream_Request, Indices_GetDataStream_Response, Indices_GetDataStream_ResponseBody } from './indices/getDataStream';
 import { Indices_ModifyDataStream_Request, Indices_ModifyDataStream_RequestBody, Indices_ModifyDataStream_Response, Indices_ModifyDataStream_ResponseBody } from './indices/modifyDataStream';
 import { Indices_DataStreamsStats_Request, Indices_DataStreamsStats_Response, Indices_DataStreamsStats_ResponseBody } from './indices/dataStreamsStats';
 import { Indices_DeleteDataStream_Request, Indices_DeleteDataStream_Response, Indices_DeleteDataStream_ResponseBody } from './indices/deleteDataStream';
 import { Indices_CreateDataStream_Request, Indices_CreateDataStream_RequestBody, Indices_CreateDataStream_Response, Indices_CreateDataStream_ResponseBody } from './indices/createDataStream';
 import { Indices_Flush_Request, Indices_Flush_Response, Indices_Flush_ResponseBody } from './indices/flush';
+import { Indices_SyncedFlush_Request, Indices_SyncedFlush_Response, Indices_SyncedFlush_ResponseBody } from './indices/syncedFlush';
 import { Indices_Forcemerge_Request, Indices_Forcemerge_Response, Indices_Forcemerge_ResponseBody } from './indices/forcemerge';
 import { Indices_GetIndexTemplate_Request, Indices_GetIndexTemplate_Response, Indices_GetIndexTemplate_ResponseBody } from './indices/getIndexTemplate';
 import { Indices_SimulateTemplate_Request, Indices_SimulateTemplate_Response, Indices_SimulateTemplate_ResponseBody } from './indices/simulateTemplate';
@@ -78,6 +81,7 @@ import { Indices_ExistsIndexTemplate_Request, Indices_ExistsIndexTemplate_Respon
 import { Indices_PutIndexTemplate_Request, Indices_PutIndexTemplate_RequestBody, Indices_PutIndexTemplate_Response, Indices_PutIndexTemplate_ResponseBody } from './indices/putIndexTemplate';
 import { Indices_GetMapping_Request, Indices_GetMapping_Response, Indices_GetMapping_ResponseBody } from './indices/getMapping';
 import { Indices_GetFieldMapping_Request, Indices_GetFieldMapping_Response, Indices_GetFieldMapping_ResponseBody } from './indices/getFieldMapping';
+import { Indices_Open_Request, Indices_Open_Response, Indices_Open_ResponseBody } from './indices/open';
 import { Indices_Recovery_Request, Indices_Recovery_Response, Indices_Recovery_ResponseBody } from './indices/recovery';
 import { Indices_Refresh_Request, Indices_Refresh_Response, Indices_Refresh_ResponseBody } from './indices/refresh';
 import { Indices_ResolveIndex_Request, Indices_ResolveIndex_Response, Indices_ResolveIndex_ResponseBody } from './indices/resolveIndex';
@@ -90,6 +94,8 @@ import { Indices_GetTemplate_Request, Indices_GetTemplate_Response, Indices_GetT
 import { Indices_DeleteTemplate_Request, Indices_DeleteTemplate_Response, Indices_DeleteTemplate_ResponseBody } from './indices/deleteTemplate';
 import { Indices_ExistsTemplate_Request, Indices_ExistsTemplate_Response, Indices_ExistsTemplate_ResponseBody } from './indices/existsTemplate';
 import { Indices_PutTemplate_Request, Indices_PutTemplate_RequestBody, Indices_PutTemplate_Response, Indices_PutTemplate_ResponseBody } from './indices/putTemplate';
+import { Indices_TierCancel_Request, Indices_TierCancel_Response, Indices_TierCancel_ResponseBody } from './indices/tierCancel';
+import { Indices_ListTierStatus_Request, Indices_ListTierStatus_Response, Indices_ListTierStatus_ResponseBody } from './indices/listTierStatus';
 import { Indices_GetUpgrade_Request, Indices_GetUpgrade_Response, Indices_GetUpgrade_ResponseBody } from './indices/getUpgrade';
 import { Indices_Upgrade_Request, Indices_Upgrade_Response, Indices_Upgrade_ResponseBody } from './indices/upgrade';
 import { Indices_ValidateQuery_Request, Indices_ValidateQuery_RequestBody, Indices_ValidateQuery_Response, Indices_ValidateQuery_ResponseBody } from './indices/validateQuery';
@@ -101,11 +107,14 @@ import { Indices_Create_Request, Indices_Create_RequestBody, Indices_Create_Resp
 import { Indices_DeleteAlias_Request, Indices_DeleteAlias_Response, Indices_DeleteAlias_ResponseBody } from './indices/deleteAlias';
 import { Indices_AddBlock_Request, Indices_AddBlock_Response, Indices_AddBlock_ResponseBody } from './indices/addBlock';
 import { Indices_Clone_Request, Indices_Clone_RequestBody, Indices_Clone_Response, Indices_Clone_ResponseBody } from './indices/clone';
-import { Indices_Close_Request, Indices_Close_Response, Indices_Close_ResponseBody } from './indices/close';
 import { Indices_PutMapping_Request, Indices_PutMapping_RequestBody, Indices_PutMapping_Response, Indices_PutMapping_ResponseBody } from './indices/putMapping';
-import { Indices_Open_Request, Indices_Open_Response, Indices_Open_ResponseBody } from './indices/open';
+import { Indices_Scale_Request, Indices_Scale_Response, Indices_Scale_ResponseBody } from './indices/scale';
 import { Indices_Shrink_Request, Indices_Shrink_RequestBody, Indices_Shrink_Response, Indices_Shrink_ResponseBody } from './indices/shrink';
 import { Indices_Split_Request, Indices_Split_RequestBody, Indices_Split_Response, Indices_Split_ResponseBody } from './indices/split';
+import { Indices_GetTierStatus_Request, Indices_GetTierStatus_Response, Indices_GetTierStatus_ResponseBody } from './indices/getTierStatus';
+import { Indices_TierHot_Request, Indices_TierHot_Response, Indices_TierHot_ResponseBody } from './indices/tierHot';
+import { Indices_TierWarm_Request, Indices_TierWarm_Response, Indices_TierWarm_ResponseBody } from './indices/tierWarm';
+import { BlockCache_Prune_Request, BlockCache_Prune_Response, BlockCache_Prune_ResponseBody } from './blockCache/prune';
 import { Cat_Help_Request, Cat_Help_Response, Cat_Help_ResponseBody } from './cat/help';
 import { Cat_Aliases_Request, Cat_Aliases_Response, Cat_Aliases_ResponseBody } from './cat/aliases';
 import { Cat_Allocation_Request, Cat_Allocation_Response, Cat_Allocation_ResponseBody } from './cat/allocation';
@@ -137,9 +146,9 @@ import { Cluster_PutDecommissionAwareness_Request, Cluster_PutDecommissionAwaren
 import { Cluster_Health_Request, Cluster_Health_Response, Cluster_Health_ResponseBody } from './cluster/health';
 import { Cluster_PendingTasks_Request, Cluster_PendingTasks_Response, Cluster_PendingTasks_ResponseBody } from './cluster/pendingTasks';
 import { Cluster_Reroute_Request, Cluster_Reroute_RequestBody, Cluster_Reroute_Response, Cluster_Reroute_ResponseBody } from './cluster/reroute';
+import { Cluster_DeleteWeightedRouting_Request, Cluster_DeleteWeightedRouting_RequestBody, Cluster_DeleteWeightedRouting_Response, Cluster_DeleteWeightedRouting_ResponseBody } from './cluster/deleteWeightedRouting';
 import { Cluster_GetWeightedRouting_Request, Cluster_GetWeightedRouting_Response, Cluster_GetWeightedRouting_ResponseBody } from './cluster/getWeightedRouting';
 import { Cluster_PutWeightedRouting_Request, Cluster_PutWeightedRouting_RequestBody, Cluster_PutWeightedRouting_Response, Cluster_PutWeightedRouting_ResponseBody } from './cluster/putWeightedRouting';
-import { Cluster_DeleteWeightedRouting_Request, Cluster_DeleteWeightedRouting_RequestBody, Cluster_DeleteWeightedRouting_Response, Cluster_DeleteWeightedRouting_ResponseBody } from './cluster/deleteWeightedRouting';
 import { Cluster_GetSettings_Request, Cluster_GetSettings_Response, Cluster_GetSettings_ResponseBody } from './cluster/getSettings';
 import { Cluster_PutSettings_Request, Cluster_PutSettings_RequestBody, Cluster_PutSettings_Response, Cluster_PutSettings_ResponseBody } from './cluster/putSettings';
 import { Cluster_DescribeSettings_Request, Cluster_DescribeSettings_Response, Cluster_DescribeSettings_ResponseBody } from './cluster/describeSettings';
@@ -155,6 +164,7 @@ import { Cluster_RemoteInfo_Request, Cluster_RemoteInfo_Response, Cluster_Remote
 import { DanglingIndices_ListDanglingIndices_Request, DanglingIndices_ListDanglingIndices_Response, DanglingIndices_ListDanglingIndices_ResponseBody } from './danglingIndices/listDanglingIndices';
 import { DanglingIndices_DeleteDanglingIndex_Request, DanglingIndices_DeleteDanglingIndex_Response, DanglingIndices_DeleteDanglingIndex_ResponseBody } from './danglingIndices/deleteDanglingIndex';
 import { DanglingIndices_ImportDanglingIndex_Request, DanglingIndices_ImportDanglingIndex_Response, DanglingIndices_ImportDanglingIndex_ResponseBody } from './danglingIndices/importDanglingIndex';
+import { FileCache_Prune_Request, FileCache_Prune_Response, FileCache_Prune_ResponseBody } from './fileCache/prune';
 import { Ingest_GetPipeline_Request, Ingest_GetPipeline_Response, Ingest_GetPipeline_ResponseBody } from './ingest/getPipeline';
 import { Ingest_Simulate_Request, Ingest_Simulate_RequestBody, Ingest_Simulate_Response, Ingest_Simulate_ResponseBody } from './ingest/simulate';
 import { Ingest_DeletePipeline_Request, Ingest_DeletePipeline_Response, Ingest_DeletePipeline_ResponseBody } from './ingest/deletePipeline';
@@ -483,6 +493,13 @@ import { Geospatial_PutIp2GeoDatasource_Request, Geospatial_PutIp2GeoDatasource_
 import { Geospatial_PutIp2GeoDatasourceSettings_Request, Geospatial_PutIp2GeoDatasourceSettings_Response, Geospatial_PutIp2GeoDatasourceSettings_ResponseBody } from './geospatial/putIp2GeoDatasourceSettings';
 import { Ubi_Initialize_Request, Ubi_Initialize_Response, Ubi_Initialize_ResponseBody } from './ubi/initialize';
 import { RemoteStore_Restore_Request, RemoteStore_Restore_RequestBody, RemoteStore_Restore_Response, RemoteStore_Restore_ResponseBody } from './remoteStore/restore';
+import { RemoteStore_Metadata_Request, RemoteStore_Metadata_Response, RemoteStore_Metadata_ResponseBody } from './remoteStore/metadata';
+import { RemoteStore_Stats_Request, RemoteStore_Stats_Response, RemoteStore_Stats_ResponseBody } from './remoteStore/stats';
+import { Rules_List_Request, Rules_List_Response, Rules_List_ResponseBody } from './rules/list';
+import { Rules_Create_Request, Rules_Create_Response, Rules_Create_ResponseBody } from './rules/create';
+import { Rules_Delete_Request, Rules_Delete_Response, Rules_Delete_ResponseBody } from './rules/delete';
+import { Rules_Get_Request, Rules_Get_Response, Rules_Get_ResponseBody } from './rules/get';
+import { Rules_Update_Request, Rules_Update_Response, Rules_Update_ResponseBody } from './rules/update';
 import { SearchPipeline_Get_Request, SearchPipeline_Get_Response, SearchPipeline_Get_ResponseBody } from './searchPipeline/get';
 import { SearchPipeline_Delete_Request, SearchPipeline_Delete_Response, SearchPipeline_Delete_ResponseBody } from './searchPipeline/delete';
 import { SearchPipeline_Put_Request, SearchPipeline_Put_Response, SearchPipeline_Put_ResponseBody } from './searchPipeline/put';
@@ -513,6 +530,12 @@ import { Wlm_UpdateWorkloadGroup_Request, Wlm_UpdateWorkloadGroup_Response, Wlm_
 import { Ingestion_Pause_Request, Ingestion_Pause_Response, Ingestion_Pause_ResponseBody } from './ingestion/pause';
 import { Ingestion_Resume_Request, Ingestion_Resume_Response, Ingestion_Resume_ResponseBody } from './ingestion/resume';
 import { Ingestion_GetState_Request, Ingestion_GetState_Response, Ingestion_GetState_ResponseBody } from './ingestion/getState';
+import { Views_List_Request, Views_List_Response, Views_List_ResponseBody } from './views/list';
+import { Views_Create_Request, Views_Create_Response, Views_Create_ResponseBody } from './views/create';
+import { Views_Delete_Request, Views_Delete_Response, Views_Delete_ResponseBody } from './views/delete';
+import { Views_Get_Request, Views_Get_Response, Views_Get_ResponseBody } from './views/get';
+import { Views_Update_Request, Views_Update_Response, Views_Update_ResponseBody } from './views/update';
+import { Views_Search_Request, Views_Search_RequestBody, Views_Search_Response, Views_Search_ResponseBody } from './views/search';
 
 export {
   Info_Request, Info_Response, Info_ResponseBody,
@@ -535,6 +558,7 @@ export {
   DeleteScript_Request, DeleteScript_Response, DeleteScript_ResponseBody,
   GetScript_Request, GetScript_Response, GetScript_ResponseBody,
   PutScript_Request, PutScript_RequestBody, PutScript_Response, PutScript_ResponseBody,
+  ScriptsPainlessContext_Request, ScriptsPainlessContext_Response, ScriptsPainlessContext_ResponseBody,
   ScriptsPainlessExecute_Request, ScriptsPainlessExecute_RequestBody, ScriptsPainlessExecute_Response, ScriptsPainlessExecute_ResponseBody,
   Search_Request, Search_RequestBody, Search_Response, Search_ResponseBody,
   SearchShards_Request, SearchShards_RequestBody, SearchShards_Response, SearchShards_ResponseBody,
@@ -564,12 +588,14 @@ export {
   Indices_UpdateAliases_Request, Indices_UpdateAliases_RequestBody, Indices_UpdateAliases_Response, Indices_UpdateAliases_ResponseBody,
   Indices_Analyze_Request, Indices_Analyze_RequestBody, Indices_Analyze_Response, Indices_Analyze_ResponseBody,
   Indices_ClearCache_Request, Indices_ClearCache_Response, Indices_ClearCache_ResponseBody,
+  Indices_Close_Request, Indices_Close_Response, Indices_Close_ResponseBody,
   Indices_GetDataStream_Request, Indices_GetDataStream_Response, Indices_GetDataStream_ResponseBody,
   Indices_ModifyDataStream_Request, Indices_ModifyDataStream_RequestBody, Indices_ModifyDataStream_Response, Indices_ModifyDataStream_ResponseBody,
   Indices_DataStreamsStats_Request, Indices_DataStreamsStats_Response, Indices_DataStreamsStats_ResponseBody,
   Indices_DeleteDataStream_Request, Indices_DeleteDataStream_Response, Indices_DeleteDataStream_ResponseBody,
   Indices_CreateDataStream_Request, Indices_CreateDataStream_RequestBody, Indices_CreateDataStream_Response, Indices_CreateDataStream_ResponseBody,
   Indices_Flush_Request, Indices_Flush_Response, Indices_Flush_ResponseBody,
+  Indices_SyncedFlush_Request, Indices_SyncedFlush_Response, Indices_SyncedFlush_ResponseBody,
   Indices_Forcemerge_Request, Indices_Forcemerge_Response, Indices_Forcemerge_ResponseBody,
   Indices_GetIndexTemplate_Request, Indices_GetIndexTemplate_Response, Indices_GetIndexTemplate_ResponseBody,
   Indices_SimulateTemplate_Request, Indices_SimulateTemplate_Response, Indices_SimulateTemplate_ResponseBody,
@@ -579,6 +605,7 @@ export {
   Indices_PutIndexTemplate_Request, Indices_PutIndexTemplate_RequestBody, Indices_PutIndexTemplate_Response, Indices_PutIndexTemplate_ResponseBody,
   Indices_GetMapping_Request, Indices_GetMapping_Response, Indices_GetMapping_ResponseBody,
   Indices_GetFieldMapping_Request, Indices_GetFieldMapping_Response, Indices_GetFieldMapping_ResponseBody,
+  Indices_Open_Request, Indices_Open_Response, Indices_Open_ResponseBody,
   Indices_Recovery_Request, Indices_Recovery_Response, Indices_Recovery_ResponseBody,
   Indices_Refresh_Request, Indices_Refresh_Response, Indices_Refresh_ResponseBody,
   Indices_ResolveIndex_Request, Indices_ResolveIndex_Response, Indices_ResolveIndex_ResponseBody,
@@ -591,6 +618,8 @@ export {
   Indices_DeleteTemplate_Request, Indices_DeleteTemplate_Response, Indices_DeleteTemplate_ResponseBody,
   Indices_ExistsTemplate_Request, Indices_ExistsTemplate_Response, Indices_ExistsTemplate_ResponseBody,
   Indices_PutTemplate_Request, Indices_PutTemplate_RequestBody, Indices_PutTemplate_Response, Indices_PutTemplate_ResponseBody,
+  Indices_TierCancel_Request, Indices_TierCancel_Response, Indices_TierCancel_ResponseBody,
+  Indices_ListTierStatus_Request, Indices_ListTierStatus_Response, Indices_ListTierStatus_ResponseBody,
   Indices_GetUpgrade_Request, Indices_GetUpgrade_Response, Indices_GetUpgrade_ResponseBody,
   Indices_Upgrade_Request, Indices_Upgrade_Response, Indices_Upgrade_ResponseBody,
   Indices_ValidateQuery_Request, Indices_ValidateQuery_RequestBody, Indices_ValidateQuery_Response, Indices_ValidateQuery_ResponseBody,
@@ -602,11 +631,14 @@ export {
   Indices_DeleteAlias_Request, Indices_DeleteAlias_Response, Indices_DeleteAlias_ResponseBody,
   Indices_AddBlock_Request, Indices_AddBlock_Response, Indices_AddBlock_ResponseBody,
   Indices_Clone_Request, Indices_Clone_RequestBody, Indices_Clone_Response, Indices_Clone_ResponseBody,
-  Indices_Close_Request, Indices_Close_Response, Indices_Close_ResponseBody,
   Indices_PutMapping_Request, Indices_PutMapping_RequestBody, Indices_PutMapping_Response, Indices_PutMapping_ResponseBody,
-  Indices_Open_Request, Indices_Open_Response, Indices_Open_ResponseBody,
+  Indices_Scale_Request, Indices_Scale_Response, Indices_Scale_ResponseBody,
   Indices_Shrink_Request, Indices_Shrink_RequestBody, Indices_Shrink_Response, Indices_Shrink_ResponseBody,
   Indices_Split_Request, Indices_Split_RequestBody, Indices_Split_Response, Indices_Split_ResponseBody,
+  Indices_GetTierStatus_Request, Indices_GetTierStatus_Response, Indices_GetTierStatus_ResponseBody,
+  Indices_TierHot_Request, Indices_TierHot_Response, Indices_TierHot_ResponseBody,
+  Indices_TierWarm_Request, Indices_TierWarm_Response, Indices_TierWarm_ResponseBody,
+  BlockCache_Prune_Request, BlockCache_Prune_Response, BlockCache_Prune_ResponseBody,
   Cat_Help_Request, Cat_Help_Response, Cat_Help_ResponseBody,
   Cat_Aliases_Request, Cat_Aliases_Response, Cat_Aliases_ResponseBody,
   Cat_Allocation_Request, Cat_Allocation_Response, Cat_Allocation_ResponseBody,
@@ -638,9 +670,9 @@ export {
   Cluster_Health_Request, Cluster_Health_Response, Cluster_Health_ResponseBody,
   Cluster_PendingTasks_Request, Cluster_PendingTasks_Response, Cluster_PendingTasks_ResponseBody,
   Cluster_Reroute_Request, Cluster_Reroute_RequestBody, Cluster_Reroute_Response, Cluster_Reroute_ResponseBody,
+  Cluster_DeleteWeightedRouting_Request, Cluster_DeleteWeightedRouting_RequestBody, Cluster_DeleteWeightedRouting_Response, Cluster_DeleteWeightedRouting_ResponseBody,
   Cluster_GetWeightedRouting_Request, Cluster_GetWeightedRouting_Response, Cluster_GetWeightedRouting_ResponseBody,
   Cluster_PutWeightedRouting_Request, Cluster_PutWeightedRouting_RequestBody, Cluster_PutWeightedRouting_Response, Cluster_PutWeightedRouting_ResponseBody,
-  Cluster_DeleteWeightedRouting_Request, Cluster_DeleteWeightedRouting_RequestBody, Cluster_DeleteWeightedRouting_Response, Cluster_DeleteWeightedRouting_ResponseBody,
   Cluster_GetSettings_Request, Cluster_GetSettings_Response, Cluster_GetSettings_ResponseBody,
   Cluster_PutSettings_Request, Cluster_PutSettings_RequestBody, Cluster_PutSettings_Response, Cluster_PutSettings_ResponseBody,
   Cluster_DescribeSettings_Request, Cluster_DescribeSettings_Response, Cluster_DescribeSettings_ResponseBody,
@@ -656,6 +688,7 @@ export {
   DanglingIndices_ListDanglingIndices_Request, DanglingIndices_ListDanglingIndices_Response, DanglingIndices_ListDanglingIndices_ResponseBody,
   DanglingIndices_DeleteDanglingIndex_Request, DanglingIndices_DeleteDanglingIndex_Response, DanglingIndices_DeleteDanglingIndex_ResponseBody,
   DanglingIndices_ImportDanglingIndex_Request, DanglingIndices_ImportDanglingIndex_Response, DanglingIndices_ImportDanglingIndex_ResponseBody,
+  FileCache_Prune_Request, FileCache_Prune_Response, FileCache_Prune_ResponseBody,
   Ingest_GetPipeline_Request, Ingest_GetPipeline_Response, Ingest_GetPipeline_ResponseBody,
   Ingest_Simulate_Request, Ingest_Simulate_RequestBody, Ingest_Simulate_Response, Ingest_Simulate_ResponseBody,
   Ingest_DeletePipeline_Request, Ingest_DeletePipeline_Response, Ingest_DeletePipeline_ResponseBody,
@@ -984,6 +1017,13 @@ export {
   Geospatial_PutIp2GeoDatasourceSettings_Request, Geospatial_PutIp2GeoDatasourceSettings_Response, Geospatial_PutIp2GeoDatasourceSettings_ResponseBody,
   Ubi_Initialize_Request, Ubi_Initialize_Response, Ubi_Initialize_ResponseBody,
   RemoteStore_Restore_Request, RemoteStore_Restore_RequestBody, RemoteStore_Restore_Response, RemoteStore_Restore_ResponseBody,
+  RemoteStore_Metadata_Request, RemoteStore_Metadata_Response, RemoteStore_Metadata_ResponseBody,
+  RemoteStore_Stats_Request, RemoteStore_Stats_Response, RemoteStore_Stats_ResponseBody,
+  Rules_List_Request, Rules_List_Response, Rules_List_ResponseBody,
+  Rules_Create_Request, Rules_Create_Response, Rules_Create_ResponseBody,
+  Rules_Delete_Request, Rules_Delete_Response, Rules_Delete_ResponseBody,
+  Rules_Get_Request, Rules_Get_Response, Rules_Get_ResponseBody,
+  Rules_Update_Request, Rules_Update_Response, Rules_Update_ResponseBody,
   SearchPipeline_Get_Request, SearchPipeline_Get_Response, SearchPipeline_Get_ResponseBody,
   SearchPipeline_Delete_Request, SearchPipeline_Delete_Response, SearchPipeline_Delete_ResponseBody,
   SearchPipeline_Put_Request, SearchPipeline_Put_Response, SearchPipeline_Put_ResponseBody,
@@ -1014,4 +1054,10 @@ export {
   Ingestion_Pause_Request, Ingestion_Pause_Response, Ingestion_Pause_ResponseBody,
   Ingestion_Resume_Request, Ingestion_Resume_Response, Ingestion_Resume_ResponseBody,
   Ingestion_GetState_Request, Ingestion_GetState_Response, Ingestion_GetState_ResponseBody,
+  Views_List_Request, Views_List_Response, Views_List_ResponseBody,
+  Views_Create_Request, Views_Create_Response, Views_Create_ResponseBody,
+  Views_Delete_Request, Views_Delete_Response, Views_Delete_ResponseBody,
+  Views_Get_Request, Views_Get_Response, Views_Get_ResponseBody,
+  Views_Update_Request, Views_Update_Response, Views_Update_ResponseBody,
+  Views_Search_Request, Views_Search_RequestBody, Views_Search_Response, Views_Search_ResponseBody,
 };

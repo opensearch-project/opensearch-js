@@ -772,10 +772,8 @@ export type TermQuery = Common.FieldValue | (QueryBase & {
 })
 
 export type TermsLookup = {
-  id?: Common.Id;
   index: Common.IndexName;
   path: Common.Field;
-  query?: QueryContainer;
   routing?: Common.Routing;
   store?: boolean;
 } & ({

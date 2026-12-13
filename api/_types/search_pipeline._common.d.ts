@@ -182,7 +182,7 @@ export type ScoreNormalization = {
   technique?: ScoreNormalizationTechnique;
 }
 
-export type ScoreNormalizationTechnique = 'l2' | 'min_max'
+export type ScoreNormalizationTechnique = 'l2' | 'min_max' | 'z_score'
 
 export type ScoreRankerCombination = {
   rank_constant?: number;

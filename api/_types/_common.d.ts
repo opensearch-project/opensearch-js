@@ -82,6 +82,14 @@ export type ByteUnit = 'b' | 'kb' | 'k' | 'mb' | 'm' | 'gb' | 'g' | 'tb' | 't' |
 
 export type CircuitBreakerDurability = 'PERMANENT' | 'TRANSIENT'
 
+export type CloseShardFailure = {
+  index?: IndexName;
+  node?: string;
+  reason: ErrorCause;
+  shard?: number;
+  status?: string;
+}
+
 export type ClusterStatistics = {
   skipped: number;
   successful: number;
@@ -116,12 +124,13 @@ export type DateTime = string | EpochTimeUnitMillis
 export type DerivedField = {
   format?: string;
   ignore_malformed?: boolean;
-  name: string;
   prefilter_field?: string;
-  properties?: Record<string, any>;
+  properties?: Record<string, DerivedFieldType>;
   script: Script;
-  type: string;
+  type: DerivedFieldType;
 }
+
+export type DerivedFieldType = 'boolean' | 'date' | 'double' | 'float' | 'geo_point' | 'ip' | 'keyword' | 'long' | 'object' | 'text'
 
 export type DFIIndependenceMeasure = 'chisquared' | 'saturated' | 'standardized'
 
@@ -433,13 +442,13 @@ export type NestedSortValue = {
 }
 
 export type NodeAttributes = {
-  attributes: Record<string, string>;
+  attributes?: Record<string, string>;
   ephemeral_id: Id;
   external_id?: string;
   id?: NodeId;
   name: NodeName;
   roles?: NodeRoles;
-  transport_address: TransportAddress;
+  transport_address?: TransportAddress;
 }
 
 export type NodeId = string
@@ -785,11 +794,11 @@ export type SegmentsStats = {
 export type SequenceNumber = number
 
 export type ShardFailure = {
-  index?: IndexName;
-  node?: string;
+  _index?: IndexName;
+  _node?: undefined | string;
+  _shard: number;
   primary: boolean;
   reason: ErrorCause;
-  shard: number;
   status?: string;
 }
 
@@ -977,7 +986,7 @@ export type WriteResponseBase = {
   _index: IndexName;
   _primary_term: number;
   _seq_no: SequenceNumber;
-  _shards: ShardStatistics;
+  _shards: ShardInfo;
   _type?: Type;
   _version: VersionNumber;
   forced_refresh?: boolean;

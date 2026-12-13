@@ -29,6 +29,7 @@ const configUpgradePerformFn = require('./configUpgradePerform');
 const createActionGroupFn = require('./createActionGroup');
 const createActionGroupsFn = require('./createActionGroups');
 const createAllowlistFn = require('./createAllowlist');
+const createApiKeyFn = require('./createApiKey');
 const createRoleFn = require('./createRole');
 const createRoleMappingFn = require('./createRoleMapping');
 const createRoleMappingsFn = require('./createRoleMappings');
@@ -37,6 +38,7 @@ const createUpdateTenancyConfigFn = require('./createUpdateTenancyConfig');
 const createUserFn = require('./createUser');
 const createUserLegacyFn = require('./createUserLegacy');
 const deleteActionGroupFn = require('./deleteActionGroup');
+const deleteApiKeyFn = require('./deleteApiKey');
 const deleteDistinguishedNameFn = require('./deleteDistinguishedName');
 const deleteRoleFn = require('./deleteRole');
 const deleteRoleMappingFn = require('./deleteRoleMapping');
@@ -52,6 +54,7 @@ const getActionGroupFn = require('./getActionGroup');
 const getActionGroupsFn = require('./getActionGroups');
 const getAllCertificatesFn = require('./getAllCertificates');
 const getAllowlistFn = require('./getAllowlist');
+const getApiKeysFn = require('./getApiKeys');
 const getAuditConfigurationFn = require('./getAuditConfiguration');
 const getCertificatesFn = require('./getCertificates');
 const getConfigurationFn = require('./getConfiguration');
@@ -109,6 +112,7 @@ function SecurityApi(bindObj) {
   this.createActionGroup = createActionGroupFn.bind(bindObj);
   this.createActionGroups = createActionGroupsFn.bind(bindObj);
   this.createAllowlist = createAllowlistFn.bind(bindObj);
+  this.createApiKey = createApiKeyFn.bind(bindObj);
   this.createRole = createRoleFn.bind(bindObj);
   this.createRoleMapping = createRoleMappingFn.bind(bindObj);
   this.createRoleMappings = createRoleMappingsFn.bind(bindObj);
@@ -117,6 +121,7 @@ function SecurityApi(bindObj) {
   this.createUser = createUserFn.bind(bindObj);
   this.createUserLegacy = createUserLegacyFn.bind(bindObj);
   this.deleteActionGroup = deleteActionGroupFn.bind(bindObj);
+  this.deleteApiKey = deleteApiKeyFn.bind(bindObj);
   this.deleteDistinguishedName = deleteDistinguishedNameFn.bind(bindObj);
   this.deleteRole = deleteRoleFn.bind(bindObj);
   this.deleteRoleMapping = deleteRoleMappingFn.bind(bindObj);
@@ -132,6 +137,7 @@ function SecurityApi(bindObj) {
   this.getActionGroups = getActionGroupsFn.bind(bindObj);
   this.getAllCertificates = getAllCertificatesFn.bind(bindObj);
   this.getAllowlist = getAllowlistFn.bind(bindObj);
+  this.getApiKeys = getApiKeysFn.bind(bindObj);
   this.getAuditConfiguration = getAuditConfigurationFn.bind(bindObj);
   this.getCertificates = getCertificatesFn.bind(bindObj);
   this.getConfiguration = getConfigurationFn.bind(bindObj);
@@ -192,6 +198,8 @@ function SecurityApi(bindObj) {
   this.create_action_groups = createActionGroupsFn.bind(bindObj);
   // Deprecated: Use createAllowlist instead.
   this.create_allowlist = createAllowlistFn.bind(bindObj);
+  // Deprecated: Use createApiKey instead.
+  this.create_api_key = createApiKeyFn.bind(bindObj);
   // Deprecated: Use createRole instead.
   this.create_role = createRoleFn.bind(bindObj);
   // Deprecated: Use createRoleMapping instead.
@@ -208,6 +216,8 @@ function SecurityApi(bindObj) {
   this.create_user_legacy = createUserLegacyFn.bind(bindObj);
   // Deprecated: Use deleteActionGroup instead.
   this.delete_action_group = deleteActionGroupFn.bind(bindObj);
+  // Deprecated: Use deleteApiKey instead.
+  this.delete_api_key = deleteApiKeyFn.bind(bindObj);
   // Deprecated: Use deleteDistinguishedName instead.
   this.delete_distinguished_name = deleteDistinguishedNameFn.bind(bindObj);
   // Deprecated: Use deleteRole instead.
@@ -238,6 +248,8 @@ function SecurityApi(bindObj) {
   this.get_all_certificates = getAllCertificatesFn.bind(bindObj);
   // Deprecated: Use getAllowlist instead.
   this.get_allowlist = getAllowlistFn.bind(bindObj);
+  // Deprecated: Use getApiKeys instead.
+  this.get_api_keys = getApiKeysFn.bind(bindObj);
   // Deprecated: Use getAuditConfiguration instead.
   this.get_audit_configuration = getAuditConfigurationFn.bind(bindObj);
   // Deprecated: Use getCertificates instead.

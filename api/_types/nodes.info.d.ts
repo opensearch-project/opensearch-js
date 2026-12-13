@@ -56,7 +56,8 @@ export type NodeInfoAggregation = {
 }
 
 export type NodeInfoBootstrap = {
-  memory_lock: string;
+  memory_lock?: Common.StringifiedBoolean;
+  serial_filter?: Common.StringifiedBoolean;
 }
 
 export type NodeInfoClient = {
@@ -64,6 +65,7 @@ export type NodeInfoClient = {
 }
 
 export type NodeInfoDiscovery = {
+  initial_state_timeout?: Common.Duration;
   seed_hosts?: Common.StringOrStringArray;
   type?: string;
 }
@@ -206,7 +208,7 @@ export type NodeInfoSettingsClusterRouting = {
   rebalance?: Indices_Common.IndexRoutingRebalance;
 }
 
-export type NodeInfoSettingsClusterRoutingAllocation = Indices_Common.IndexRoutingAllocation & {
+export type NodeInfoSettingsClusterRoutingAllocation = Indices_Common.IndexRoutingAllocationBase & {
   awareness?: NodeInfoSettingsClusterRoutingAllocationAwareness;
 }
 
@@ -226,6 +228,7 @@ export type NodeInfoSettingsDeprecationIndexing = {
 export type NodeInfoSettingsHttp = {
   bind_host?: Common.StringOrStringArray;
   compression?: Common.StringifiedBoolean;
+  cors?: Record<string, any>;
   host?: Common.StringOrStringArray;
   port?: string;
   publish_host?: Common.StringOrStringArray;
@@ -315,6 +318,7 @@ export type NodeInfoSettingsTransport = {
   publish_host?: Common.StringOrStringArray;
   publish_port?: Common.StringifiedInteger;
   ssl?: Record<string, any>;
+  tcp?: Record<string, any>;
   type: NodeInfoSettingsTransportType;
   'type.default'?: string;
 }

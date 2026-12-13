@@ -24,7 +24,7 @@ export interface Indices_Close_Request extends Global.Params {
   cluster_manager_timeout?: Common.Duration;
   expand_wildcards?: Common.ExpandWildcards;
   ignore_unavailable?: boolean;
-  index: Common.Indices;
+  index?: Common.Indices;
   master_timeout?: Common.Duration;
   timeout?: Common.Duration;
   wait_for_active_shards?: Common.WaitForActiveShards;

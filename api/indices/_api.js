@@ -48,7 +48,9 @@ const getIndexTemplateFn = require('./getIndexTemplate');
 const getMappingFn = require('./getMapping');
 const getSettingsFn = require('./getSettings');
 const getTemplateFn = require('./getTemplate');
+const getTierStatusFn = require('./getTierStatus');
 const getUpgradeFn = require('./getUpgrade');
+const listTierStatusFn = require('./listTierStatus');
 const modifyDataStreamFn = require('./modifyDataStream');
 const openFn = require('./open');
 const putAliasFn = require('./putAlias');
@@ -60,6 +62,7 @@ const recoveryFn = require('./recovery');
 const refreshFn = require('./refresh');
 const resolveIndexFn = require('./resolveIndex');
 const rolloverFn = require('./rollover');
+const scaleFn = require('./scale');
 const segmentsFn = require('./segments');
 const shardStoresFn = require('./shardStores');
 const shrinkFn = require('./shrink');
@@ -67,6 +70,10 @@ const simulateIndexTemplateFn = require('./simulateIndexTemplate');
 const simulateTemplateFn = require('./simulateTemplate');
 const splitFn = require('./split');
 const statsFn = require('./stats');
+const syncedFlushFn = require('./syncedFlush');
+const tierCancelFn = require('./tierCancel');
+const tierHotFn = require('./tierHot');
+const tierWarmFn = require('./tierWarm');
 const updateAliasesFn = require('./updateAliases');
 const upgradeFn = require('./upgrade');
 const validateQueryFn = require('./validateQuery');
@@ -99,7 +106,9 @@ function IndicesApi(bindObj) {
   this.getMapping = getMappingFn.bind(bindObj);
   this.getSettings = getSettingsFn.bind(bindObj);
   this.getTemplate = getTemplateFn.bind(bindObj);
+  this.getTierStatus = getTierStatusFn.bind(bindObj);
   this.getUpgrade = getUpgradeFn.bind(bindObj);
+  this.listTierStatus = listTierStatusFn.bind(bindObj);
   this.modifyDataStream = modifyDataStreamFn.bind(bindObj);
   this.open = openFn.bind(bindObj);
   this.putAlias = putAliasFn.bind(bindObj);
@@ -111,6 +120,7 @@ function IndicesApi(bindObj) {
   this.refresh = refreshFn.bind(bindObj);
   this.resolveIndex = resolveIndexFn.bind(bindObj);
   this.rollover = rolloverFn.bind(bindObj);
+  this.scale = scaleFn.bind(bindObj);
   this.segments = segmentsFn.bind(bindObj);
   this.shardStores = shardStoresFn.bind(bindObj);
   this.shrink = shrinkFn.bind(bindObj);
@@ -118,6 +128,10 @@ function IndicesApi(bindObj) {
   this.simulateTemplate = simulateTemplateFn.bind(bindObj);
   this.split = splitFn.bind(bindObj);
   this.stats = statsFn.bind(bindObj);
+  this.syncedFlush = syncedFlushFn.bind(bindObj);
+  this.tierCancel = tierCancelFn.bind(bindObj);
+  this.tierHot = tierHotFn.bind(bindObj);
+  this.tierWarm = tierWarmFn.bind(bindObj);
   this.updateAliases = updateAliasesFn.bind(bindObj);
   this.upgrade = upgradeFn.bind(bindObj);
   this.validateQuery = validateQueryFn.bind(bindObj);
@@ -158,8 +172,12 @@ function IndicesApi(bindObj) {
   this.get_settings = getSettingsFn.bind(bindObj);
   // Deprecated: Use getTemplate instead.
   this.get_template = getTemplateFn.bind(bindObj);
+  // Deprecated: Use getTierStatus instead.
+  this.get_tier_status = getTierStatusFn.bind(bindObj);
   // Deprecated: Use getUpgrade instead.
   this.get_upgrade = getUpgradeFn.bind(bindObj);
+  // Deprecated: Use listTierStatus instead.
+  this.list_tier_status = listTierStatusFn.bind(bindObj);
   // Deprecated: Use modifyDataStream instead.
   this.modify_data_stream = modifyDataStreamFn.bind(bindObj);
   // Deprecated: Use putAlias instead.
@@ -180,6 +198,14 @@ function IndicesApi(bindObj) {
   this.simulate_index_template = simulateIndexTemplateFn.bind(bindObj);
   // Deprecated: Use simulateTemplate instead.
   this.simulate_template = simulateTemplateFn.bind(bindObj);
+  // Deprecated: Use syncedFlush instead.
+  this.synced_flush = syncedFlushFn.bind(bindObj);
+  // Deprecated: Use tierCancel instead.
+  this.tier_cancel = tierCancelFn.bind(bindObj);
+  // Deprecated: Use tierHot instead.
+  this.tier_hot = tierHotFn.bind(bindObj);
+  // Deprecated: Use tierWarm instead.
+  this.tier_warm = tierWarmFn.bind(bindObj);
   // Deprecated: Use updateAliases instead.
   this.update_aliases = updateAliasesFn.bind(bindObj);
   // Deprecated: Use validateQuery instead.

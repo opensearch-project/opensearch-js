@@ -37,6 +37,7 @@ export type Indices_PutMapping_RequestBody = {
   _routing?: Common_Mapping.RoutingField;
   _source?: Common_Mapping.SourceField;
   date_detection?: boolean;
+  derived?: Record<string, Common.DerivedField>;
   dynamic?: Common_Mapping.DynamicMapping;
   dynamic_date_formats?: string[];
   dynamic_templates?: Record<string, Common_Mapping.DynamicTemplate> | Record<string, Common_Mapping.DynamicTemplate>[];

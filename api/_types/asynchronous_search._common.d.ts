@@ -19,6 +19,7 @@ import * as Common_Aggregations from './_common.aggregations'
 import * as Common_QueryDsl from './_common.query_dsl'
 import * as Core_Search from './_core.search'
 import * as Nodes_Common from './nodes._common'
+import * as SearchPipeline_Common from './search_pipeline._common'
 
 export type AsynchronousSearchStats = {
   cancelled?: number;
@@ -63,6 +64,7 @@ export type Search = {
   query?: Common_QueryDsl.QueryContainer;
   script_fields?: Record<string, Common.ScriptField>;
   search_after?: Common.SortResults;
+  search_pipeline?: SearchPipeline_Common.SearchPipelineRef;
   seq_no_primary_term?: boolean;
   size?: number;
   slice?: Common.SlicedScroll;
@@ -74,6 +76,7 @@ export type Search = {
   timeout?: string;
   track_scores?: boolean;
   track_total_hits?: Core_Search.TrackHits;
+  verbose_pipeline?: boolean;
   version?: boolean;
 }
 

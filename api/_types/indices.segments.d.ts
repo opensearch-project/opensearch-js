@@ -21,9 +21,9 @@ export type IndexSegment = {
 }
 
 export type Segment = {
-  attributes: Record<string, string>;
+  attributes?: Record<string, string>;
   committed: boolean;
-  compound: boolean;
+  compound?: boolean;
   deleted_docs: number;
   generation: number;
   memory?: Common.HumanReadableByteCount;

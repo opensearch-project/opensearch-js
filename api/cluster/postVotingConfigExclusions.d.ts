@@ -20,6 +20,7 @@ import * as Global from '../_types/_global'
 
 export interface Cluster_PostVotingConfigExclusions_Request extends Global.Params {
   node_ids?: Common.Ids;
+  node_name?: Common.Name;
   node_names?: Common.Names;
   timeout?: Common.Duration;
 }

@@ -53,6 +53,21 @@ export type KnnMethod = {
 
 export type KnnStatName = 'cache_capacity_reached' | 'circuit_breaker_triggered' | 'eviction_count' | 'faiss_initialized' | 'graph_index_errors' | 'graph_index_requests' | 'graph_memory_usage' | 'graph_memory_usage_percentage' | 'graph_query_errors' | 'graph_query_requests' | 'graph_stats' | 'hit_count' | 'indexing_from_model_degraded' | 'indices_in_cache' | 'knn_query_requests' | 'knn_query_with_filter_requests' | 'load_exception_count' | 'load_success_count' | 'lucene_initialized' | 'max_distance_query_requests' | 'max_distance_query_with_filter_requests' | 'min_score_query_requests' | 'min_score_query_with_filter_requests' | 'miss_count' | 'model_index_status' | 'nmslib_initialized' | 'remote_vector_index_build_stats' | 'script_compilation_errors' | 'script_compilations' | 'script_query_errors' | 'script_query_requests' | 'total_load_time' | 'training_errors' | 'training_memory_usage' | 'training_memory_usage_percentage' | 'training_requests'
 
+export type KnnWarmupIndexStats = {
+  _shards?: KnnWarmupShardCounts;
+  skip_reasons?: KnnWarmupSkipReason[];
+  skipped_fields?: string[];
+}
+
+export type KnnWarmupShardCounts = {
+  failed: Common.uint;
+  skipped: Common.uint;
+  successful: Common.uint;
+  total: Common.uint;
+}
+
+export type KnnWarmupSkipReason = 'no_off_heap_warmup' | 'unknown' | 'warm_tier_index'
+
 export type ModelResponse = {
   compression_level?: string;
   data_type?: string;

@@ -268,14 +268,17 @@ export type CompositeAggregationSource = {
   terms?: CompositeTermsAggregationSource;
 }
 
-export type CompositeBucket = MultiBucketBase & {
+export type CompositeBucket = {
+  doc_count: number;
   key: CompositeAggregateKey;
+  [key: string]: any | Aggregate;
 }
 
 export type CompositeDateHistogramAggregationSource = CompositeValuesSource & {
   calendar_interval?: Common.DurationLarge;
   fixed_interval?: Common.DurationLarge;
   format?: string;
+  interval?: Common.DurationLarge | number;
   offset?: Common.Duration;
   time_zone?: Common.TimeZone;
 }

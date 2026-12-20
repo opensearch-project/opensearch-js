@@ -30,6 +30,7 @@ export type Ml_CreateConnector_RequestBody = {
   name: string;
   parameters: Ml_Common.Parameters;
   protocol: Ml_Common.ConnectorProtocol;
+  provisioned_by?: string;
   version: number;
 }
 

@@ -28,12 +28,15 @@ export type AccountDetails = {
   user_requested_tenant?: undefined | string;
 }
 
-export type ActionGroup = {
+export type ActionGroup = ActionGroupBase & {
+  static?: boolean;
+}
+
+export type ActionGroupBase = {
   allowed_actions?: string[];
   description?: string;
   hidden?: boolean;
   reserved?: boolean;
-  static?: boolean;
   type?: string;
 }
 
@@ -42,6 +45,40 @@ export type ActionGroupsMap = Record<string, ActionGroup>
 export type AllowListConfig = {
   enabled?: boolean;
   requests?: Record<string, string[]>;
+}
+
+export type ApiKey = {
+  cluster_permissions?: string[];
+  created_by?: string;
+  expires_at?: number;
+  iat?: number;
+  id?: string;
+  index_permissions?: ApiKeyIndexPermission[];
+  name?: string;
+  revoked_at?: number;
+}
+
+export type ApiKeyCreateRequest = {
+  cluster_permissions?: string[];
+  duration_seconds?: number;
+  index_permissions?: ApiKeyIndexPermission[];
+  name: string;
+}
+
+export type ApiKeyCreateResponse = {
+  id?: string;
+  token?: string;
+}
+
+export type ApiKeyIndexPermission = {
+  allowed_actions: string[];
+  index_pattern: string[];
+}
+
+export type ApiKeyListResponse = ApiKey[]
+
+export type ApiKeyRevokeResponse = {
+  message?: string;
 }
 
 export type ApiTokensConfig = {
@@ -143,13 +180,35 @@ export type ConfigUpgradePayload = {
   config?: string[];
 }
 
+export type CreateActionGroupParams = ActionGroupBase
+
 export type Created = {
   message?: string;
   status?: number | string;
 }
 
+export type CreateRoleParams = {
+  cluster_permissions?: string[];
+  description?: string;
+  hidden?: boolean;
+  index_permissions?: IndexPermission[];
+  reserved?: boolean;
+  tenant_permissions?: TenantPermission[];
+}
+
 export type CreateTenantParams = {
   description?: string;
+}
+
+export type CreateUserParams = {
+  attributes?: UserAttributes;
+  backend_roles?: string[];
+  description?: string;
+  hash?: string;
+  hidden?: boolean;
+  opendistro_security_roles?: string[];
+  password?: string;
+  reserved?: boolean;
 }
 
 export type DashboardsInfo = {
@@ -274,14 +333,8 @@ export type PermissionsInfo = {
   user_name?: string;
 }
 
-export type Role = {
-  cluster_permissions?: string[];
-  description?: string;
-  hidden?: boolean;
-  index_permissions?: IndexPermission[];
-  reserved?: boolean;
+export type Role = CreateRoleParams & {
   static?: boolean;
-  tenant_permissions?: TenantPermission[];
 }
 
 export type RoleMapping = {
@@ -347,15 +400,7 @@ export type UpgradePerform = {
   upgrades?: Record<string, Record<string, string[]>>;
 }
 
-export type User = {
-  attributes?: UserAttributes;
-  backend_roles?: string[];
-  description?: string;
-  hash?: string;
-  hidden?: boolean;
-  opendistro_security_roles?: string[];
-  password?: string;
-  reserved?: boolean;
+export type User = CreateUserParams & {
   static?: boolean;
 }
 

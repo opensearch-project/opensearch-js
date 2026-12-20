@@ -30,6 +30,7 @@ const { normalizeArguments, parsePathParam } = require('../utils');
  * @param {string} [params.master_timeout] DEPRECATED - Explicit operation timeout for connection to cluster-manager node
  * @param {string} [params.repository] - The name of the repository containing the snapshot.
  * @param {string} [params.snapshot] - A comma-separated list of snapshot names.
+ * @param {string} [params.index] - A comma-separated list of index names for which to return snapshot status information.
  *
  * @param {TransportRequestOptions} [options] - Options for {@link Transport#request}
  * @param {function} [callback] - Callback that handles errors and response
@@ -39,11 +40,12 @@ const { normalizeArguments, parsePathParam } = require('../utils');
 function statusFunc(params, options, callback) {
   [params, options, callback] = normalizeArguments(params, options, callback);
 
-  let { body, repository, snapshot, ...querystring } = params;
+  let { body, repository, snapshot, index, ...querystring } = params;
   repository = parsePathParam(repository);
   snapshot = parsePathParam(snapshot);
+  index = parsePathParam(index);
 
-  const path = ['/_snapshot', repository, snapshot, '_status'].filter(c => c != null).join('/');
+  const path = ['/_snapshot', repository, snapshot, index, '_status'].filter(c => c != null).join('/');
   const method = 'GET';
   body = body || '';
 

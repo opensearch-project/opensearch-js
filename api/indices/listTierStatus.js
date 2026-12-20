@@ -1,0 +1,53 @@
+/*
+ * Copyright OpenSearch Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * The OpenSearch Contributors require contributions made to
+ * this file be licensed under the Apache-2.0 license or a
+ * compatible open source license.
+ *
+ */
+
+/*
+ * This file was generated from the OpenSearch API Spec. Do NOT edit it
+ * manually. If you want to make changes, either update the spec or
+ * modify the API generator.
+ */
+
+'use strict';
+
+const { normalizeArguments } = require('../utils');
+
+/**
+ * Lists the in-progress tiering operations in the cluster.
+This is an experimental API. It requires the `opensearch.experimental.feature.writable_warm_index.enabled` feature flag.
+ * <br/> See Also: {@link undefined - indices.list_tier_status}
+ *
+ * @memberOf API-Indices
+ *
+ * @param {object} [params]
+ * @param {string} [params.format=text] - A short version of the `Accept` header, such as `json` or `yaml`.
+ * @param {array} [params.h] - A comma-separated list of column names to display.
+ * @param {boolean} [params.help=false] - Returns help information.
+ * @param {array} [params.s] - A comma-separated list of column names or column aliases to sort by.
+ * @param {string} [params.target] - Lists only the tiering operations that move indexes to this tier. When omitted, lists tiering operations to all tiers.
+ * @param {boolean} [params.v=false] - Enables verbose mode, which displays column headers.
+ *
+ * @param {TransportRequestOptions} [options] - Options for {@link Transport#request}
+ * @param {function} [callback] - Callback that handles errors and response
+ *
+ * @returns {{abort: function(), then: function(), catch: function()}|Promise<never>|*}
+ */
+function listTierStatusFunc(params, options, callback) {
+  [params, options, callback] = normalizeArguments(params, options, callback);
+
+  let { body, ...querystring } = params;
+
+  const path = '/_tier/all';
+  const method = 'GET';
+  body = body || '';
+
+  return this.transport.request({ method, path, querystring, body }, options, callback);
+}
+
+module.exports = listTierStatusFunc;

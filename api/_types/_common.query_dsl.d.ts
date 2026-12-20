@@ -17,6 +17,7 @@
 import * as Common from './_common'
 import * as Common_Analysis from './_common.analysis'
 import * as Core_Search from './_core.search'
+import * as SearchPipeline_Common from './search_pipeline._common'
 
 export type AgenticQuery = QueryBase & {
   memory_id?: string;
@@ -239,10 +240,25 @@ export type HasParentQuery = QueryBase & {
   score?: boolean;
 }
 
+export type HybridFusion = HybridFusionSource | HybridFusionConfig
+
+export type HybridFusionCombination = SearchPipeline_Common.ScoreCombination | SearchPipeline_Common.ScoreRankerCombination
+
+export type HybridFusionConfig = {
+  combination?: HybridFusionCombination;
+  normalization?: SearchPipeline_Common.ScoreNormalization;
+  source?: HybridFusionSource;
+  window_size?: number;
+}
+
+export type HybridFusionSource = 'pipeline'
+
 export type HybridQuery = QueryBase & {
   filter?: QueryContainer;
+  fusion?: HybridFusion;
   pagination_depth?: number;
   queries?: QueryContainer[];
+  weights?: number[] | undefined;
 }
 
 export type IdsQuery = QueryBase & {
@@ -323,12 +339,19 @@ export type IntervalsWildcard = {
   use_field?: Common.Field;
 }
 
+export type KnnMethodParameters = {
+  ef_search?: number;
+  nprobes?: number;
+  [key: string]: any;
+}
+
 export type KnnQuery = QueryBase & {
   expand_nested_docs?: boolean;
   filter?: QueryContainer;
+  ignore_unmapped?: IgnoreUnmapped;
   k?: number;
   max_distance?: number;
-  method_parameters?: Record<string, any>;
+  method_parameters?: KnnMethodParameters;
   min_score?: number;
   rescore?: KnnQueryRescore;
   vector: QueryVector;
@@ -453,7 +476,7 @@ export type NeuralQuery = QueryBase & {
   filter?: QueryContainer;
   k?: number;
   max_distance?: number;
-  method_parameters?: Record<string, any>;
+  method_parameters?: KnnMethodParameters;
   min_score?: number;
   model_id?: string;
   query_image?: string;

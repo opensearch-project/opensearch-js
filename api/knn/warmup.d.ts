@@ -17,6 +17,7 @@
 import { ApiResponse } from '../../lib/Transport'
 import * as Common from '../_types/_common'
 import * as Global from '../_types/_global'
+import * as Knn_Common from '../_types/knn._common'
 
 export interface Knn_Warmup_Request extends Global.Params {
   index: string[];
@@ -26,5 +27,7 @@ export interface Knn_Warmup_Response extends ApiResponse {
   body: Knn_Warmup_ResponseBody;
 }
 
-export type Knn_Warmup_ResponseBody = Common.ShardsOperationResponseBase
+export interface Knn_Warmup_ResponseBody extends Common.ShardsOperationResponseBase {
+  indices?: Record<string, Knn_Common.KnnWarmupIndexStats>;
+}
 

@@ -19,6 +19,7 @@ import * as Common from '../_types/_common'
 import * as Global from '../_types/_global'
 
 export interface Cluster_DeleteWeightedRouting_Request extends Global.Params {
+  attribute?: string;
   body?: Cluster_DeleteWeightedRouting_RequestBody;
 }
 

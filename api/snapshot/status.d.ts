@@ -22,6 +22,7 @@ import * as Snapshot_Common from '../_types/snapshot._common'
 export interface Snapshot_Status_Request extends Global.Params {
   cluster_manager_timeout?: Common.Duration;
   ignore_unavailable?: boolean;
+  index?: Common.Indices;
   master_timeout?: Common.Duration;
   repository?: Common.Name;
   snapshot?: Common.Names;

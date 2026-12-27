@@ -30,6 +30,7 @@ const describeSettingsFn = require('./describeSettings');
 const existsComponentTemplateFn = require('./existsComponentTemplate');
 const getComponentTemplateFn = require('./getComponentTemplate');
 const getDecommissionAwarenessFn = require('./getDecommissionAwareness');
+const getDeploymentFn = require('./getDeployment');
 const getSettingsFn = require('./getSettings');
 const getWeightedRoutingFn = require('./getWeightedRouting');
 const healthFn = require('./health');
@@ -43,6 +44,7 @@ const remoteInfoFn = require('./remoteInfo');
 const rerouteFn = require('./reroute');
 const stateFn = require('./state');
 const statsFn = require('./stats');
+const transitionDeploymentFn = require('./transitionDeployment');
 
 function ClusterApi(bindObj) {
   this.allocationExplain = allocationExplainFn.bind(bindObj);
@@ -54,6 +56,7 @@ function ClusterApi(bindObj) {
   this.existsComponentTemplate = existsComponentTemplateFn.bind(bindObj);
   this.getComponentTemplate = getComponentTemplateFn.bind(bindObj);
   this.getDecommissionAwareness = getDecommissionAwarenessFn.bind(bindObj);
+  this.getDeployment = getDeploymentFn.bind(bindObj);
   this.getSettings = getSettingsFn.bind(bindObj);
   this.getWeightedRouting = getWeightedRoutingFn.bind(bindObj);
   this.health = healthFn.bind(bindObj);
@@ -67,6 +70,7 @@ function ClusterApi(bindObj) {
   this.reroute = rerouteFn.bind(bindObj);
   this.state = stateFn.bind(bindObj);
   this.stats = statsFn.bind(bindObj);
+  this.transitionDeployment = transitionDeploymentFn.bind(bindObj);
 
   // Deprecated: Use allocationExplain instead.
   this.allocation_explain = allocationExplainFn.bind(bindObj);
@@ -86,6 +90,8 @@ function ClusterApi(bindObj) {
   this.get_component_template = getComponentTemplateFn.bind(bindObj);
   // Deprecated: Use getDecommissionAwareness instead.
   this.get_decommission_awareness = getDecommissionAwarenessFn.bind(bindObj);
+  // Deprecated: Use getDeployment instead.
+  this.get_deployment = getDeploymentFn.bind(bindObj);
   // Deprecated: Use getSettings instead.
   this.get_settings = getSettingsFn.bind(bindObj);
   // Deprecated: Use getWeightedRouting instead.
@@ -104,6 +110,8 @@ function ClusterApi(bindObj) {
   this.put_weighted_routing = putWeightedRoutingFn.bind(bindObj);
   // Deprecated: Use remoteInfo instead.
   this.remote_info = remoteInfoFn.bind(bindObj);
+  // Deprecated: Use transitionDeployment instead.
+  this.transition_deployment = transitionDeploymentFn.bind(bindObj);
 }
 
 module.exports = ClusterApi;

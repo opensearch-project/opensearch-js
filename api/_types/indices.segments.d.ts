@@ -15,15 +15,16 @@
  */
 
 import * as Common from './_common'
+import * as Indices_Common from './indices._common'
 
 export type IndexSegment = {
   shards: Record<string, ShardsSegment[] | ShardsSegment>;
 }
 
 export type Segment = {
-  attributes: Record<string, string>;
+  attributes?: Record<string, string>;
   committed: boolean;
-  compound: boolean;
+  compound?: boolean;
   deleted_docs: number;
   generation: number;
   memory?: Common.HumanReadableByteCount;
@@ -32,7 +33,15 @@ export type Segment = {
   search: boolean;
   size?: Common.HumanReadableByteCount;
   size_in_bytes: Common.ByteCount;
+  sort?: SegmentSortField[];
   version: Common.VersionString;
+}
+
+export type SegmentSortField = {
+  field: string;
+  missing?: string;
+  mode?: Indices_Common.SegmentSortMode;
+  reverse: boolean;
 }
 
 export type ShardSegmentRouting = {

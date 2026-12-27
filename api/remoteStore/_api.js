@@ -21,10 +21,14 @@
 // All operation modules are required once at module load time (not per
 // instance) to avoid paying `require()` resolution cost on every Client
 // construction.
+const metadataFn = require('./metadata');
 const restoreFn = require('./restore');
+const statsFn = require('./stats');
 
 function RemoteStoreApi(bindObj) {
+  this.metadata = metadataFn.bind(bindObj);
   this.restore = restoreFn.bind(bindObj);
+  this.stats = statsFn.bind(bindObj);
 
 }
 

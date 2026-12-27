@@ -179,12 +179,18 @@ export type ScoreCombinationParameters = {
 export type ScoreCombinationTechnique = 'arithmetic_mean' | 'geometric_mean' | 'harmonic_mean'
 
 export type ScoreNormalization = {
+  parameters?: ScoreNormalizationParameters;
   technique?: ScoreNormalizationTechnique;
 }
 
-export type ScoreNormalizationTechnique = 'l2' | 'min_max'
+export type ScoreNormalizationParameters = {
+  rank_constant?: number;
+}
+
+export type ScoreNormalizationTechnique = 'l2' | 'min_max' | 'rrf' | 'z_score'
 
 export type ScoreRankerCombination = {
+  parameters?: ScoreCombinationParameters;
   rank_constant?: number;
   technique: ScoreRankerCombinationTechnique;
 }

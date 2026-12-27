@@ -236,11 +236,13 @@ export type ProcessorContainer = {
   sort?: SortProcessor;
   sparse_encoding?: SparseEncodingProcessor;
   split?: SplitProcessor;
+  terminate?: TerminateProcessor;
   text_chunking?: TextChunkingProcessor;
   text_embedding?: TextEmbeddingProcessor;
   text_image_embedding?: TextImageEmbeddingProcessor;
   trim?: TrimProcessor;
   uppercase?: UppercaseProcessor;
+  uri_parts?: UriPartsProcessor;
   urldecode?: UrlDecodeProcessor;
   user_agent?: UserAgentProcessor;
 }
@@ -282,6 +284,7 @@ export type SparseEncodingProcessor = ProcessorBase & {
   batch_size?: number;
   field_map: Record<string, string>;
   model_id: Common.Id;
+  skip_existing?: boolean;
 }
 
 export type SplitProcessor = ProcessorBase & {
@@ -291,6 +294,8 @@ export type SplitProcessor = ProcessorBase & {
   separator: string;
   target_field?: Common.Field;
 }
+
+export type TerminateProcessor = ProcessorBase & Record<string, any>
 
 export type TextChunkingProcessor = ProcessorBase & {
   algorithm: ChunkingAlgorithm;
@@ -302,11 +307,13 @@ export type TextEmbeddingProcessor = ProcessorBase & {
   batch_size?: number;
   field_map: Record<string, string>;
   model_id: Common.Id;
+  skip_existing?: boolean;
 }
 
 export type TextImageEmbeddingProcessor = ProcessorBase & {
   field_map: Record<string, string>;
   model_id: Common.Id;
+  skip_existing?: boolean;
 }
 
 export type TrimProcessor = ProcessorBase & {
@@ -318,6 +325,14 @@ export type TrimProcessor = ProcessorBase & {
 export type UppercaseProcessor = ProcessorBase & {
   field: Common.Field;
   ignore_missing?: boolean;
+  target_field?: Common.Field;
+}
+
+export type UriPartsProcessor = ProcessorBase & {
+  field: Common.Field;
+  ignore_missing?: boolean;
+  keep_original?: boolean;
+  remove_if_successful?: boolean;
   target_field?: Common.Field;
 }
 

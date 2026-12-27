@@ -20,7 +20,7 @@ import * as Security_Common from '../_types/security._common'
 
 export interface Security_CreateActionGroup_Request extends Global.Params {
   action_group: string;
-  body: Security_Common.ActionGroup;
+  body: Security_Common.CreateActionGroupParams;
 }
 
 export interface Security_CreateActionGroup_Response extends ApiResponse {

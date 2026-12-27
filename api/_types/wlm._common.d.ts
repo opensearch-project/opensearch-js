@@ -119,6 +119,8 @@ export type WorkloadGroupStats = {
   total_cancellations?: number;
   total_completions?: number;
   total_rejections?: number;
+  total_throttled?: number;
+  total_would_throttle?: number;
 }
 
 export type WorkloadGroupUpdate = {

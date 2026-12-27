@@ -26,7 +26,7 @@ const { normalizeArguments, parsePathParam, handleMissingParam } = require('../u
  *
  * @param {object} params
  * @param {string} params.action_group - The name of the action group to create or replace.
- * @param {object} params.body 
+ * @param {string} params.body - The action group definition accepted by the create action group APIs.
  *
  * @param {TransportRequestOptions} [options] - Options for {@link Transport#request}
  * @param {function} [callback] - Callback that handles errors and response

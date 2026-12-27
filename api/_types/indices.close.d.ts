@@ -22,6 +22,6 @@ export type CloseIndexResult = {
 }
 
 export type CloseShardResult = {
-  failures: Common.ShardFailure[];
+  failures: Common.CloseShardFailure[];
 }
 

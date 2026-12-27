@@ -19,7 +19,7 @@ import * as Global from '../_types/_global'
 import * as Security_Common from '../_types/security._common'
 
 export interface Security_CreateRole_Request extends Global.Params {
-  body: Security_Common.Role;
+  body: Security_Common.CreateRoleParams;
   role: string;
 }
 

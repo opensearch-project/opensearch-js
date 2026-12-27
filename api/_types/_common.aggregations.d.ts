@@ -268,14 +268,17 @@ export type CompositeAggregationSource = {
   terms?: CompositeTermsAggregationSource;
 }
 
-export type CompositeBucket = MultiBucketBase & {
+export type CompositeBucket = {
+  doc_count: number;
   key: CompositeAggregateKey;
+  [key: string]: any | Aggregate;
 }
 
 export type CompositeDateHistogramAggregationSource = CompositeValuesSource & {
   calendar_interval?: Common.DurationLarge;
   fixed_interval?: Common.DurationLarge;
   format?: string;
+  interval?: Common.DurationLarge | number;
   offset?: Common.Duration;
   time_zone?: Common.TimeZone;
 }
@@ -703,7 +706,9 @@ export type MedianAbsoluteDeviationAggregation = FormatMetricAggregationBase & {
 }
 
 export type MetricAggregationBase = {
+  field?: Common.Field;
   missing?: Common.FieldValue;
+  script?: Common.Script;
 }
 
 export type MinAggregate = SingleMetricAggregateBase
@@ -1197,11 +1202,13 @@ export type TermsAggregationFields = {
   collect_mode?: TermsAggregationCollectMode;
   exclude?: TermsExclude;
   execution_hint?: TermsAggregationExecutionHint;
+  field?: Common.Field;
   format?: string;
   include?: TermsInclude;
   min_doc_count?: number;
   missing?: Common.FieldValue;
   order?: AggregateOrder;
+  script?: Common.Script;
   shard_min_doc_count?: number;
   shard_size?: number;
   show_term_doc_count_error?: boolean;

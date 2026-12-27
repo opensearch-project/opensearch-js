@@ -24,7 +24,7 @@ export interface Indices_ExistsAlias_Request extends Global.Params {
   ignore_unavailable?: boolean;
   index?: Common.Indices;
   local?: boolean;
-  name: Common.Names;
+  name?: Common.Names;
 }
 
 export interface Indices_ExistsAlias_Response extends ApiResponse {

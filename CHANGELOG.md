@@ -10,6 +10,7 @@ Inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ### Deprecated
 ### Removed
 ### Fixed
+- Send every operation that `onDocument` returns in the bulk helper, instead of only the first one ([#593](https://github.com/opensearch-project/opensearch-js/issues/593), [#1187](https://github.com/opensearch-project/opensearch-js/pull/1187))
 ### Security
 
 ## [3.10.0]

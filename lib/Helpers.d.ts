@@ -110,11 +110,19 @@ type CreateAction = CreateActionOperation | [CreateActionOperation, unknown];
 type IndexAction = IndexActionOperation | [IndexActionOperation, unknown];
 type UpdateAction = [UpdateActionOperation, Record<string, any>];
 type Action = IndexAction | CreateAction | UpdateAction | DeleteAction;
+/**
+ * Several operations for one document, laid out like the body of a bulk request:
+ * every action is followed by its document, except for delete actions.
+ */
+type ActionList = [
+  IndexActionOperation | CreateActionOperation | UpdateActionOperation | DeleteAction,
+  ...unknown[],
+];
 type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
 
 export interface BulkHelperOptions<TDocument = unknown> extends Omit<Bulk_Request, 'body'> {
   datasource: TDocument[] | Buffer | ReadableStream | AsyncIterator<TDocument>;
-  onDocument: (doc: TDocument) => Action;
+  onDocument: (doc: TDocument) => Action | ActionList;
   flushBytes?: number;
   flushInterval?: number;
   concurrency?: number;

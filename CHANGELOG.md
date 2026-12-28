@@ -10,6 +10,7 @@ Inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ### Deprecated
 ### Removed
 ### Fixed
+- Fix `yarn install` failing to parse `yarn.lock` ([#1188](https://github.com/opensearch-project/opensearch-js/pull/1188))
 ### Security
 
 ## [3.10.0]

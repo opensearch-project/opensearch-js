@@ -118,6 +118,27 @@ client.helpers
   });
 ```
 
+`onDocument` can also return several operations for one document. List them in an array, in the same order as in the body of a bulk request: every action is followed by its document, except for `delete` actions. The following code moves each movie from the `movies` index to the `books` index:
+
+```javascript
+client.helpers
+  .bulk({
+    datasource: [{ id: 1, title: 'The Godfather' }],
+    onDocument({ id, ...doc }) {
+      return [
+        { index: { _index: books, _id: id } },
+        doc,
+        { delete: { _index: movies, _id: id } },
+      ];
+    },
+  })
+  .then((result) => {
+    console.log(result);
+  });
+```
+
+The counters in the result, such as `total` and `successful`, count operations and not documents.
+
 ## Cleanup
 To clean up the resources created in this guide, delete the `movies` and `books` indices:
 

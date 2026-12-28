@@ -1407,6 +1407,197 @@ test('bulk mixed operations', (t) => {
   t.end();
 });
 
+test('bulk multiple operations per document', (t) => {
+  // Answers every request with `respond(lines)`, and keeps the parsed lines of each request body.
+  function buildClient(respond) {
+    const requests = [];
+    const MockConnection = connection.buildMockConnection({
+      onRequest(params) {
+        const lines = params.body
+          .split('\n')
+          .filter(Boolean)
+          .map((line) => JSON.parse(line));
+        requests.push(lines);
+        return { body: respond(requests.length) };
+      },
+    });
+    const client = new Client({ node: 'http://localhost:9200', Connection: MockConnection });
+    return { client, requests };
+  }
+
+  t.test('Should send every operation, in order', async (t) => {
+    const { client, requests } = buildClient(() => ({ errors: false, items: [{}, {}, {}, {}] }));
+    const result = await client.helpers.bulk({
+      datasource: [{ user: 'jon', age: 23 }],
+      onDocument(doc) {
+        return [
+          { update: { _index: 'users', _id: doc.user } },
+          { doc: { age: doc.age }, doc_as_upsert: true },
+          { delete: { _index: 'pending', _id: doc.user } },
+          { index: { _index: 'audit' } },
+          { event: 'updated', user: doc.user },
+          { create: { _index: 'raw' } },
+          '{"raw":true}',
+        ];
+      },
+      onDrop() {
+        t.fail('This should never be called');
+      },
+    });
+
+    t.same(requests, [
+      [
+        { update: { _index: 'users', _id: 'jon' } },
+        { doc: { age: 23 }, doc_as_upsert: true },
+        { delete: { _index: 'pending', _id: 'jon' } },
+        { index: { _index: 'audit' } },
+        { event: 'updated', user: 'jon' },
+        { create: { _index: 'raw' } },
+        { raw: true },
+      ],
+    ]);
+    t.match(result, { total: 4, successful: 4, retry: 0, failed: 0, aborted: false });
+  });
+
+  t.test('Should send several delete operations', async (t) => {
+    const { client, requests } = buildClient(() => ({ errors: false, items: [{}, {}] }));
+    const result = await client.helpers.bulk({
+      datasource: [{ user: 'jon' }],
+      onDocument(doc) {
+        return [
+          { delete: { _index: 'a', _id: doc.user } },
+          { delete: { _index: 'b', _id: doc.user } },
+        ];
+      },
+    });
+
+    t.same(requests, [
+      [{ delete: { _index: 'a', _id: 'jon' } }, { delete: { _index: 'b', _id: 'jon' } }],
+    ]);
+    t.match(result, { total: 2, successful: 2, failed: 0 });
+  });
+
+  t.test('Should keep the operations of a document in the same request', async (t) => {
+    const { client, requests } = buildClient(() => ({ errors: false, items: [{}, {}] }));
+    const result = await client.helpers.bulk({
+      datasource: dataset.slice(),
+      flushBytes: 1,
+      concurrency: 1,
+      onDocument(doc) {
+        return [{ index: { _index: 'a' } }, doc, { index: { _index: 'b' } }, doc];
+      },
+    });
+
+    t.same(
+      requests,
+      dataset.map((doc) => [{ index: { _index: 'a' } }, doc, { index: { _index: 'b' } }, doc])
+    );
+    t.match(result, { total: 6, successful: 6, failed: 0 });
+  });
+
+  t.test('Should call onDrop with the operation that failed', async (t) => {
+    const { client } = buildClient(() => ({
+      errors: true,
+      items: [
+        { index: { status: 201 } },
+        { delete: { status: 404 } },
+        { index: { status: 400, error: { something: 'went wrong' } } },
+      ],
+    }));
+    const dropped = [];
+    const result = await client.helpers.bulk({
+      datasource: [{ user: 'jon' }],
+      onDocument(doc) {
+        return [
+          { index: { _index: 'a' } },
+          { ...doc, copy: 1 },
+          { delete: { _index: 'b', _id: doc.user } },
+          { index: { _index: 'c' } },
+          { ...doc, copy: 2 },
+        ];
+      },
+      onDrop(doc) {
+        dropped.push(doc);
+      },
+    });
+
+    t.same(dropped, [
+      {
+        status: 404,
+        error: undefined,
+        operation: { delete: { _index: 'b', _id: 'jon' } },
+        document: null,
+        retried: false,
+      },
+      {
+        status: 400,
+        error: { something: 'went wrong' },
+        operation: { index: { _index: 'c' } },
+        document: { user: 'jon', copy: 2 },
+        retried: false,
+      },
+    ]);
+    t.match(result, { total: 3, successful: 1, failed: 2 });
+  });
+
+  t.test('Should retry only the operation that was rejected', async (t) => {
+    const { client, requests } = buildClient((request) =>
+      request === 1
+        ? { errors: true, items: [{ index: { status: 201 } }, { index: { status: 429 } }] }
+        : { errors: false, items: [{}] }
+    );
+    const result = await client.helpers.bulk({
+      datasource: [{ user: 'jon' }],
+      wait: 10,
+      onDocument(doc) {
+        return [{ index: { _index: 'a' } }, doc, { index: { _index: 'b' } }, doc];
+      },
+      onDrop() {
+        t.fail('This should never be called');
+      },
+    });
+
+    t.equal(requests.length, 2);
+    t.same(requests[1], [{ index: { _index: 'b' } }, { user: 'jon' }]);
+    t.match(result, { total: 2, successful: 2, failed: 0 });
+  });
+
+  t.test('Should still ignore a document given with a single delete action', async (t) => {
+    for (const document of [{ user: 'jon' }, 'jon', null, undefined]) {
+      const { client, requests } = buildClient(() => ({ errors: false, items: [{}] }));
+      const result = await client.helpers.bulk({
+        datasource: [{ user: 'jon' }],
+        onDocument(doc) {
+          return [{ delete: { _index: 'test', _id: doc.user } }, document];
+        },
+      });
+
+      t.same(requests, [[{ delete: { _index: 'test', _id: 'jon' } }]]);
+      t.match(result, { total: 1, successful: 1, failed: 0 });
+    }
+  });
+
+  t.test('Should reject an incomplete or invalid list', async (t) => {
+    const index = { index: { _index: 'test' } };
+    const cases = [
+      { list: [], message: "Bulk helper invalid action: 'undefined'" },
+      { list: [index], message: "Bulk helper: the 'index' action has no document" },
+      { list: [index, {}, index], message: "Bulk helper: the 'index' action has no document" },
+      { list: [index, {}, { foo: {} }, {}], message: "Bulk helper invalid action: 'foo'" },
+    ];
+    for (const { list, message } of cases) {
+      const { client, requests } = buildClient(() => ({ errors: false, items: [{}] }));
+      await t.rejects(
+        client.helpers.bulk({ datasource: [{ user: 'jon' }], onDocument: () => list }),
+        new errors.ConfigurationError(message)
+      );
+      t.equal(requests.length, 0);
+    }
+  });
+
+  t.end();
+});
+
 test('transport options', (t) => {
   t.test('Should pass transport options in request', async (t) => {
     let count = 0;

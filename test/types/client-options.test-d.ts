@@ -363,6 +363,36 @@ expectType<Client>(
   })
 );
 
+expectType<Client>(
+  new Client({
+    node: 'http://localhost:9200',
+    auth: {
+      apiKey: 'abcd',
+    },
+  })
+);
+
+expectType<Client>(
+  new Client({
+    node: 'http://localhost:9200',
+    auth: {
+      apiKey: {
+        api_key: 'foo',
+        id: 'bar',
+      },
+    },
+  })
+);
+
+expectType<Client>(
+  new Client({
+    node: 'http://localhost:9200',
+    auth: {
+      bearer: 'token',
+    },
+  })
+);
+
 expectError<errors.ConfigurationError>(
   // @ts-expect-error
   new Client({

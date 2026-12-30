@@ -982,6 +982,51 @@ test('Authorization header', (t) => {
     t.end();
   });
 
+  t.test('ApiKey (string)', (t) => {
+    const connection = new Connection({
+      url: new URL('http://localhost:9200'),
+      auth: { apiKey: 'Zm9vOmJhcg==' },
+    });
+
+    t.same(connection.headers, { authorization: 'ApiKey Zm9vOmJhcg==' });
+
+    t.end();
+  });
+
+  t.test('ApiKey (object)', (t) => {
+    const connection = new Connection({
+      url: new URL('http://localhost:9200'),
+      auth: { apiKey: { id: 'foo', api_key: 'bar' } },
+    });
+
+    t.same(connection.headers, { authorization: 'ApiKey Zm9vOmJhcg==' });
+
+    t.end();
+  });
+
+  t.test('Bearer', (t) => {
+    const connection = new Connection({
+      url: new URL('http://localhost:9200'),
+      auth: { bearer: 'token' },
+    });
+
+    t.same(connection.headers, { authorization: 'Bearer token' });
+
+    t.end();
+  });
+
+  t.test('Explicit authorization header is not overwritten', (t) => {
+    const connection = new Connection({
+      url: new URL('http://localhost:9200'),
+      headers: { authorization: 'Bearer existing' },
+      auth: { bearer: 'token' },
+    });
+
+    t.same(connection.headers, { authorization: 'Bearer existing' });
+
+    t.end();
+  });
+
   t.end();
 });
 

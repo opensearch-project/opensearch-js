@@ -32,7 +32,7 @@
 import { URL } from 'url';
 import { inspect, InspectOptions } from 'util';
 import { Readable as ReadableStream } from 'stream';
-import { BasicAuth, AwsSigv4Auth } from './pool';
+import { ApiKeyAuth, BasicAuth, BearerAuth, AwsSigv4Auth } from './pool';
 import * as http from 'http';
 import * as https from 'https';
 import { ConnectionOptions as TlsConnectionOptions } from 'tls';
@@ -47,7 +47,7 @@ export interface ConnectionOptions {
   agent?: AgentOptions | agentFn;
   status?: string;
   roles?: ConnectionRoles;
-  auth?: BasicAuth | AwsSigv4Auth;
+  auth?: BasicAuth | ApiKeyAuth | BearerAuth | AwsSigv4Auth;
   proxy?: string | URL;
 }
 

@@ -5,6 +5,7 @@ Inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 ### Added
+- Support `auth.bearer` (JWT) and `auth.apiKey` in client options; `prepareHeaders` sets `Authorization: Bearer …` or `Authorization: ApiKey …` ([#863](https://github.com/opensearch-project/opensearch-js/issues/863))
 ### Dependencies
 ### Changed
 ### Deprecated

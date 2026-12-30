@@ -1525,6 +1525,49 @@ test('errors', (t) => {
     }
   });
 
+  t.test('bulk callback with (err, undefined) should surface the original error', async (t) => {
+    const MockConnection = connection.buildMockConnection({
+      onRequest() {
+        return { body: { errors: false, items: [{}] } };
+      },
+    });
+
+    const client = new Client({
+      node: 'http://localhost:9200',
+      Connection: MockConnection,
+    });
+
+    const originalError = new Error('aws connector failed');
+    client.bulk = (params, options, callback) => {
+      if (typeof options === 'function') {
+        callback = options;
+      }
+      process.nextTick(callback, originalError, undefined);
+      return { abort() {} };
+    };
+
+    try {
+      await client.helpers.bulk({
+        datasource: dataset.slice(),
+        flushBytes: 1,
+        concurrency: 1,
+        onDocument() {
+          return {
+            index: { _index: 'test' },
+          };
+        },
+        onDrop() {
+          t.fail('onDrop should never be called');
+        },
+      });
+      t.fail('Should throw');
+    } catch (err) {
+      t.equal(err, originalError);
+      t.notOk(err instanceof TypeError);
+      t.notMatch(String(err && err.message), /Cannot destructure/);
+    }
+  });
+
   t.end();
 });
 

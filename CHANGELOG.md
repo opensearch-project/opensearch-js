@@ -10,6 +10,7 @@ Inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ### Deprecated
 ### Removed
 ### Fixed
+- Fix bulk helper throwing `TypeError: Cannot destructure property 'body'` when a bulk callback is invoked with `(err, undefined)`, so the original error is surfaced ([#185](https://github.com/opensearch-project/opensearch-js/issues/185))
 ### Security
 
 ## [3.10.0]

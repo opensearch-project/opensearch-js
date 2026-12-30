@@ -28,7 +28,9 @@ import Transport, {
 import {
   ConnectionPool,
   ResurrectEvent,
+  ApiKeyAuth,
   BasicAuth,
+  BearerAuth,
   AwsSigv4Auth
 } from './pool';
 
@@ -88,7 +90,7 @@ interface ClientOptions {
   opaqueIdPrefix?: string;
   generateRequestId?: generateRequestIdFn;
   name?: string | symbol;
-  auth?: BasicAuth | AwsSigv4Auth;
+  auth?: BasicAuth | ApiKeyAuth | BearerAuth | AwsSigv4Auth;
   context?: unknown;
   proxy?: string | URL;
   enableMetaHeader?: boolean;

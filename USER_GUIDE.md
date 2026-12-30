@@ -1,6 +1,10 @@
 <!-- TOC -->
 * [User Guide](#user-guide)
   * [Initializing a Client](#initializing-a-client)
+    * [Authentication](#authentication)
+      * [HTTP basic authentication](#http-basic-authentication)
+      * [Bearer authentication (JWT)](#bearer-authentication-jwt)
+      * [API key authentication](#api-key-authentication)
     * [Authenticate with Amazon OpenSearch Service](#authenticate-with-amazon-opensearch-service)
       * [Using AWS V2 SDK](#using-aws-v2-sdk)
       * [Using AWS V3 SDK](#using-aws-v3-sdk)
@@ -51,6 +55,58 @@ var client = new Client({
   },
 });
 ```
+
+### Authentication
+
+You can pass credentials with the `auth` option. An `Authorization` header you set yourself (on the client or per request) is left unchanged. When more than one credential is present on `auth`, API key takes precedence over bearer, which takes precedence over username and password.
+
+#### HTTP basic authentication
+
+```javascript
+const { Client } = require('@opensearch-project/opensearch');
+
+const client = new Client({
+  node: 'https://localhost:9200',
+  auth: {
+    username: 'admin',
+    password: 'myStrongPassword123!',
+  },
+});
+```
+
+You can also put the username and password in the node URL (`https://user:pass@localhost:9200`).
+
+#### Bearer authentication (JWT)
+
+OpenSearch Security supports JWT bearer tokens. Pass the token with `auth.bearer`; the client sends `Authorization: Bearer <token>`.
+
+```javascript
+const { Client } = require('@opensearch-project/opensearch');
+
+const client = new Client({
+  node: 'https://localhost:9200',
+  auth: {
+    bearer: process.env.OPENSEARCH_JWT,
+  },
+});
+```
+
+#### API key authentication
+
+OpenSearch 3.7+ supports [API keys](https://docs.opensearch.org/latest/security/access-control/api-keys/). Pass the token returned when the key was created; the client sends `Authorization: ApiKey <token>`.
+
+```javascript
+const { Client } = require('@opensearch-project/opensearch');
+
+const client = new Client({
+  node: 'https://localhost:9200',
+  auth: {
+    apiKey: 'os_…',
+  },
+});
+```
+
+You can also pass `{ id, api_key }`; the client base64-encodes `id:api_key` and sends that as the ApiKey value.
 
 ### Authenticate with Amazon OpenSearch Service
 

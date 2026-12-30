@@ -435,6 +435,261 @@ test('Authentication', (t) => {
     t.end();
   });
 
+  t.test('ApiKey', (t) => {
+    t.test('Node with ApiKey auth data in the options as string', (t) => {
+      t.plan(3);
+
+      function handler(req, res) {
+        t.match(req.headers, {
+          authorization: 'ApiKey Zm9vOmJhcg==',
+        });
+        res.setHeader('Content-Type', 'application/json;utf=8');
+        res.end(JSON.stringify({ hello: 'world' }));
+      }
+
+      buildServer(handler, ({ port }, server) => {
+        const client = new Client({
+          node: `http://localhost:${port}`,
+          auth: {
+            apiKey: 'Zm9vOmJhcg==',
+          },
+        });
+
+        client.info((err, { body }) => {
+          t.error(err);
+          t.same(body, { hello: 'world' });
+          server.stop();
+        });
+      });
+    });
+
+    t.test('Node with ApiKey auth data in the options as object', (t) => {
+      t.plan(3);
+
+      function handler(req, res) {
+        t.match(req.headers, {
+          authorization: 'ApiKey Zm9vOmJhcg==',
+        });
+        res.setHeader('Content-Type', 'application/json;utf=8');
+        res.end(JSON.stringify({ hello: 'world' }));
+      }
+
+      buildServer(handler, ({ port }, server) => {
+        const client = new Client({
+          node: `http://localhost:${port}`,
+          auth: {
+            apiKey: { id: 'foo', api_key: 'bar' },
+          },
+        });
+
+        client.info((err, { body }) => {
+          t.error(err);
+          t.same(body, { hello: 'world' });
+          server.stop();
+        });
+      });
+    });
+
+    t.test('Custom ApiKey authentication per request', (t) => {
+      t.plan(6);
+
+      let first = true;
+      function handler(req, res) {
+        t.match(req.headers, {
+          authorization: first ? 'ApiKey Zm9vOmJhcg==' : 'Basic Zm9vOmJhcg==',
+        });
+        res.setHeader('Content-Type', 'application/json;utf=8');
+        res.end(JSON.stringify({ hello: 'world' }));
+      }
+
+      buildServer(handler, ({ port }, server) => {
+        const client = new Client({
+          node: `http://foo:bar@localhost:${port}`,
+        });
+
+        client.info(
+          {},
+          {
+            headers: {
+              authorization: 'ApiKey Zm9vOmJhcg==',
+            },
+          },
+          (err, { body }) => {
+            t.error(err);
+            t.same(body, { hello: 'world' });
+            first = false;
+
+            client.info((err, { body }) => {
+              t.error(err);
+              t.same(body, { hello: 'world' });
+              server.stop();
+            });
+          }
+        );
+      });
+    });
+
+    t.test('Override default ApiKey authentication per request', (t) => {
+      t.plan(6);
+
+      let first = true;
+      function handler(req, res) {
+        t.match(req.headers, {
+          authorization: first ? 'hello' : 'ApiKey Zm9vOmJhcg==',
+        });
+        res.setHeader('Content-Type', 'application/json;utf=8');
+        res.end(JSON.stringify({ hello: 'world' }));
+      }
+
+      buildServer(handler, ({ port }, server) => {
+        const client = new Client({
+          node: `http://localhost:${port}`,
+          auth: {
+            apiKey: 'Zm9vOmJhcg==',
+          },
+        });
+
+        client.info(
+          {},
+          {
+            headers: {
+              authorization: 'hello',
+            },
+          },
+          (err, { body }) => {
+            t.error(err);
+            t.same(body, { hello: 'world' });
+            first = false;
+
+            client.info((err, { body }) => {
+              t.error(err);
+              t.same(body, { hello: 'world' });
+              server.stop();
+            });
+          }
+        );
+      });
+    });
+
+    t.test('ApiKey should take precedence over basic auth (in url)', (t) => {
+      t.plan(3);
+
+      function handler(req, res) {
+        t.match(req.headers, {
+          authorization: 'ApiKey Zm9vOmJhcg==',
+        });
+        res.setHeader('Content-Type', 'application/json;utf=8');
+        res.end(JSON.stringify({ hello: 'world' }));
+      }
+
+      buildServer(handler, ({ port }, server) => {
+        const client = new Client({
+          node: `http://user:pwd@localhost:${port}`,
+          auth: {
+            apiKey: 'Zm9vOmJhcg==',
+          },
+        });
+
+        client.info((err, { body }) => {
+          t.error(err);
+          t.same(body, { hello: 'world' });
+          server.stop();
+        });
+      });
+    });
+
+    t.test('ApiKey should take precedence over basic auth (in opts)', (t) => {
+      t.plan(3);
+
+      function handler(req, res) {
+        t.match(req.headers, {
+          authorization: 'ApiKey Zm9vOmJhcg==',
+        });
+        res.setHeader('Content-Type', 'application/json;utf=8');
+        res.end(JSON.stringify({ hello: 'world' }));
+      }
+
+      buildServer(handler, ({ port }, server) => {
+        const client = new Client({
+          node: `http://localhost:${port}`,
+          auth: {
+            apiKey: 'Zm9vOmJhcg==',
+            username: 'user',
+            password: 'pwd',
+          },
+        });
+
+        client.info((err, { body }) => {
+          t.error(err);
+          t.same(body, { hello: 'world' });
+          server.stop();
+        });
+      });
+    });
+
+    t.end();
+  });
+
+  t.test('Bearer', (t) => {
+    t.test('Node with bearer auth data in the options', (t) => {
+      t.plan(3);
+
+      function handler(req, res) {
+        t.match(req.headers, {
+          authorization: 'Bearer Zm9vOmJhcg==',
+        });
+        res.setHeader('Content-Type', 'application/json;utf=8');
+        res.end(JSON.stringify({ hello: 'world' }));
+      }
+
+      buildServer(handler, ({ port }, server) => {
+        const client = new Client({
+          node: `http://localhost:${port}`,
+          auth: {
+            bearer: 'Zm9vOmJhcg==',
+          },
+        });
+
+        client.info((err, { body }) => {
+          t.error(err);
+          t.same(body, { hello: 'world' });
+          server.stop();
+        });
+      });
+    });
+
+    t.test('Bearer should take precedence over basic auth (in opts)', (t) => {
+      t.plan(3);
+
+      function handler(req, res) {
+        t.match(req.headers, {
+          authorization: 'Bearer token',
+        });
+        res.setHeader('Content-Type', 'application/json;utf=8');
+        res.end(JSON.stringify({ hello: 'world' }));
+      }
+
+      buildServer(handler, ({ port }, server) => {
+        const client = new Client({
+          node: `http://localhost:${port}`,
+          auth: {
+            bearer: 'token',
+            username: 'user',
+            password: 'pwd',
+          },
+        });
+
+        client.info((err, { body }) => {
+          t.error(err);
+          t.same(body, { hello: 'world' });
+          server.stop();
+        });
+      });
+    });
+
+    t.end();
+  });
+
   t.end();
 });
 
